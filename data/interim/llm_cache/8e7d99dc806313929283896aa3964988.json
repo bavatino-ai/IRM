@@ -1,0 +1,7 @@
+{
+ "text": "The following employees speak Korean at TOPIK Level 3:\n\n* 20378 – To Mai Hanh [20378-education-0-0]\n* 20644 – Le Ngoc Ai [20644-education-0-0]\n* 20257 – Do My Nhi [20257-education-0-0]\n* 20542 – Huynh Van Dung [20542-education-0-0]\n* 20291 – Do Bao Binh [20291-education-0-0]\n* 20590 – To Giang Giang [20590-education-0-0]\n* 20873 – Vo Huong Hanh [20873-education-0-0]\n* 20651 – Cao Tri Dat [20651-education-0-0]",
+ "latency_s": 1.9475899999961257,
+ "input_tokens": 897,
+ "output_tokens": 219,
+ "stop_reason": ""
+}

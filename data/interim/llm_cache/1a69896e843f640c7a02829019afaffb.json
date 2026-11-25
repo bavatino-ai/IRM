@@ -1,0 +1,7 @@
+{
+ "text": "```json\n{\n    \"statements\": [\n        {\n            \"statement\": \"In the Education domain, the tracked skills with the fewest employees are C# and .NET.\",\n            \"reason\": \"The context explicitly states: 'Fewest: C#, .NET with 13 of 60 (tie; paired skills C#/.NET and HTML/CSS always have equal counts).'\",\n            \"verdict\": 1\n        },\n        {\n            \"statement\": \"C# is held by 13 out of 60 employees in the Education domain.\",\n            \"reason\": \"The context explicitly lists 'C#: 13 of 60' under the holders of each tracked skill in the Education domain.\",\n            \"verdict\": 1\n        },\n        {\n            \"statement\": \".NET is held by 13 out of 60 employees in the Education domain.\",\n            \"reason\": \"The context explicitly lists '.NET: 13 of 60' under the holders of each tracked skill in the Education domain.\",\n            \"verdict\": 1\n        }\n    ]\n}\n```",
+ "latency_s": 78.339,
+ "input_tokens": 1512,
+ "output_tokens": 614,
+ "thinking_tokens": 369
+}

@@ -1,0 +1,7 @@
+{
+ "text": "```json\n{\n    \"question\": \"Which employees hold a PhD in Electrical Engineering?\",\n    \"noncommittal\": 0\n}\n```",
+ "latency_s": 56.571,
+ "input_tokens": 584,
+ "output_tokens": 338,
+ "thinking_tokens": 306
+}

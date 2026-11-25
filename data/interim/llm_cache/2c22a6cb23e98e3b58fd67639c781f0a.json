@@ -1,0 +1,7 @@
+{
+ "text": "```json\n{\n    \"statements\": [\n        \"Employee 20064, Do Huu Duc, holds a PhD in Information Technology from Ton Duc Thang University.\",\n        \"Employee 20883, Luong Khanh Quang, holds a PhD in Information Technology from Vietnam National University HCMC.\",\n        \"Employee 20836, Doan Bich Tien, holds a PhD in Information Technology from HCM University of Technology.\",\n        \"Employee 20522, Vuong Lan Bich, holds a PhD in Information Technology from Vietnam National University HCMC.\"\n    ]\n}\n```",
+ "latency_s": 57.136,
+ "input_tokens": 520,
+ "output_tokens": 1276,
+ "thinking_tokens": 1143
+}

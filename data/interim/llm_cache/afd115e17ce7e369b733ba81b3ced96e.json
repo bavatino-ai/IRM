@@ -1,0 +1,7 @@
+{
+ "text": "```json\n{\n    \"statements\": [\n        \"Huynh Van Dung (employee ID 20542) has Korean language proficiency at TOPIK Level 3.\",\n        \"Lam Trang Ai (employee ID 20050) has Korean language proficiency at TOPIK Level 3.\",\n        \"Dang Dat Tai (employee ID 20311) has Korean language proficiency at TOPIK Level 3.\",\n        \"Luong Hung Phong (employee ID 20940) has Korean language proficiency at TOPIK Level 3.\",\n        \"Dang Tuan Tin (employee ID 20449) has Korean language proficiency at TOPIK Level 3.\",\n        \"Ho Dung Sen (employee ID 20775) has Korean language proficiency at TOPIK Level 3.\"\n    ]\n}\n```",
+ "latency_s": 90.766,
+ "input_tokens": 585,
+ "output_tokens": 1812,
+ "thinking_tokens": 1625
+}

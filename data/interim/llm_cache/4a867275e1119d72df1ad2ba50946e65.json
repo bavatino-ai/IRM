@@ -1,0 +1,7 @@
+{
+ "text": "```json\n{\n  \"groundedness\": 1.0,\n  \"answer_relevance\": 1.0,\n  \"context_relevance\": 1.0,\n  \"correctness\": 0.0,\n  \"refused\": false,\n  \"reason\": \"The assistant's answer is fully grounded in the context (citing the project history), but it contradicts the reference answer which identifies the project as 'ERP Solution' based on the profile summary.\"\n}\n```",
+ "latency_s": 120.495,
+ "input_tokens": 1173,
+ "output_tokens": 1598,
+ "thinking_tokens": 1489
+}

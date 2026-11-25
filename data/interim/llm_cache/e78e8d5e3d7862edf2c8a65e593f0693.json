@@ -1,0 +1,7 @@
+{
+ "text": "```json\n{\n    \"statements\": [\n        \"Luu Khanh Minh's current position is Senior Software Engineer.\",\n        \"Luu Khanh Minh's listed project is ERP Solution.\",\n        \"Luu Khanh Minh has an active stint on the Fintech App project.\",\n        \"Luu Khanh Minh (ID 20098) holds the position of Senior Software Engineer.\",\n        \"Luu Khanh Minh's current project is ERP Solution [20098-profile-0-0].\",\n        \"Luu Khanh Minh has an active project stint from 01/2022 to the present on the Fintech App [20098-project-1-0].\"\n    ]\n}\n```",
+ "latency_s": 113.849,
+ "input_tokens": 464,
+ "output_tokens": 1160,
+ "thinking_tokens": 996
+}

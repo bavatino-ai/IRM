@@ -1,0 +1,7 @@
+{
+ "text": "```json\n{\n  \"groundedness\": 1.0,\n  \"answer_relevance\": 0.3,\n  \"context_relevance\": 1.0,\n  \"correctness\": null,\n  \"refused\": false,\n  \"reason\": \"The answer is fully grounded in the context, but it is incomplete as it only lists 15 of the 49 employees identified in the provided context.\"\n}\n```",
+ "latency_s": 40.842,
+ "input_tokens": 2223,
+ "output_tokens": 661,
+ "thinking_tokens": 561
+}

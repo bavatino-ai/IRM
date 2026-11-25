@@ -1,0 +1,7 @@
+{
+ "text": "```json\n{\n    \"statements\": [\n        \"Cao Van Anh is currently a Senior Backend Developer.\",\n        \"Cao Van Anh is working on the E-commerce Platform project.\",\n        \"Cao Van Anh holds the position of Senior Backend Developer.\",\n        \"Cao Van Anh is currently assigned to the E-commerce Platform project.\"\n    ]\n}\n```",
+ "latency_s": 266.207,
+ "input_tokens": 438,
+ "output_tokens": 957,
+ "thinking_tokens": 880
+}

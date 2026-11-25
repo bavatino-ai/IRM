@@ -80,7 +80,8 @@ class GeminiOCR(OCRProvider):
             raw = resp.text or ""
             um = getattr(resp, "usage_metadata", None)
             in_tok = int(getattr(um, "prompt_token_count", 0) or 0)
-            out_tok = int(getattr(um, "candidates_token_count", 0) or 0)
+            # thinking tokens are billed as output on Gemini 2.5+/3.x; Week 1 runs recorded candidates only
+            out_tok = int(getattr(um, "candidates_token_count", 0) or 0) + int(getattr(um, "thoughts_token_count", 0) or 0)
             try:
                 extraction = ResumeExtraction.model_validate(json.loads(raw))
             except (ValidationError, json.JSONDecodeError) as e:

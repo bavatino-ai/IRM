@@ -1,0 +1,7 @@
+{
+ "text": "```json\n{\n  \"groundedness\": 1.0,\n  \"answer_relevance\": 1.0,\n  \"context_relevance\": 1.0,\n  \"correctness\": 1.0,\n  \"refused\": false,\n  \"reason\": \"The answer accurately identifies Cao Van Anh's current position and project based on the provided context and matches the reference answer.\"\n}\n```",
+ "latency_s": 72.885,
+ "input_tokens": 1219,
+ "output_tokens": 518,
+ "thinking_tokens": 423
+}

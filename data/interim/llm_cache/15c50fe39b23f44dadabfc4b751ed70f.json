@@ -1,0 +1,7 @@
+{
+ "text": "```json\n{\n  \"groundedness\": 1.0,\n  \"answer_relevance\": 1.0,\n  \"context_relevance\": 1.0,\n  \"correctness\": null,\n  \"refused\": false,\n  \"reason\": \"The answer accurately identifies all employees listed in the context who hold an IELTS 7.0 certificate.\"\n}\n```",
+ "latency_s": 34.227,
+ "input_tokens": 921,
+ "output_tokens": 295,
+ "thinking_tokens": 207
+}

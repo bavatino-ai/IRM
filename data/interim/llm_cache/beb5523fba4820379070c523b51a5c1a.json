@@ -1,0 +1,60 @@
+{
+ "extraction": {
+  "employee_code": 20952,
+  "full_name": "Doan Huong Anh",
+  "position": "Fresher Data Analyst",
+  "current_project": "Mobile Banking App",
+  "primary_stack": "Data Analyst",
+  "total_experience_years": null,
+  "business_domain": "Education",
+  "skills": [],
+  "frameworks": [
+   "Spring Framework",
+   "Flutter"
+  ],
+  "databases": [
+   "MongoDB",
+   "Firebase"
+  ],
+  "languages": [
+   {
+    "language": "English",
+    "level": "Cambridge C1"
+   },
+   {
+    "language": "Chinese",
+    "level": "HSK 5"
+   }
+  ],
+  "certificates": [
+   {
+    "name": "Cisco CCNA 200-301",
+    "year": 2024
+   }
+  ],
+  "education": {
+   "degree_level": "Bachelor's Degree",
+   "major": "Artificial Intelligence",
+   "school": "Hanoi University of Science and Technology",
+   "start_year": 2019,
+   "graduation_year": 2023
+  },
+  "projects": [
+   {
+    "name": "Mobile Banking App",
+    "role": "Developer",
+    "technologies": [
+     "Flutter",
+     "Firebase",
+     "MongoDB"
+    ],
+    "period": "10/2025 – Now"
+   }
+  ]
+ },
+ "raw_text": "{\"employee_code\": 20952, \"full_name\": \"Doan Huong Anh\", \"position\": \"Fresher Data Analyst\", \"current_project\": \"Mobile Banking App\", \"primary_stack\": \"Data Analyst\", \"total_experience_years\": null, \"business_domain\": \"Education\", \"skills\": [], \"frameworks\": [\"Spring Framework\", \"Flutter\"], \"databases\": [\"MongoDB\", \"Firebase\"], \"languages\": [{\"language\": \"English\", \"level\": \"Cambridge C1\"}, {\"language\": \"Chinese\", \"level\": \"HSK 5\"}], \"certificates\": [{\"name\": \"Cisco CCNA 200-301\", \"year\": 2024}], \"education\": {\"degree_level\": \"Bachelor's Degree\", \"major\": \"Artificial Intelligence\", \"school\": \"Hanoi University of Science and Technology\", \"start_year\": 2019, \"graduation_year\": 2023}, \"projects\": [{\"name\": \"Mobile Banking App\", \"role\": \"Developer\", \"technologies\": [\"Flutter\", \"Firebase\", \"MongoDB\"], \"period\": \"10/2025 – Now\"}]}",
+ "latency_s": 17.90667419997044,
+ "input_tokens": 926,
+ "output_tokens": 2698,
+ "errors": []
+}

@@ -1,5 +1,5 @@
 {
-  "db": "irm.db",
+  "db": "t.db",
   "tables": {
     "employees": 999,
     "employee_skill_years": 4941,

@@ -1,0 +1,7 @@
+{
+ "text": "```json\n{\n    \"question\": \"Which employees hold the Oracle Java SE 11 Developer certification?\",\n    \"noncommittal\": 0\n}\n```",
+ "latency_s": 91.14,
+ "input_tokens": 613,
+ "output_tokens": 571,
+ "thinking_tokens": 535
+}

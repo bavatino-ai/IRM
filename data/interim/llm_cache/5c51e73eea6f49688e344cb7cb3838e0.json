@@ -1,0 +1,7 @@
+{
+ "text": "```json\n{\n  \"groundedness\": 1.0,\n  \"answer_relevance\": 0.9,\n  \"context_relevance\": 1.0,\n  \"correctness\": null,\n  \"refused\": false,\n  \"reason\": \"The answer is fully supported by the context. It is highly relevant, although it only lists the first 15 of the 47 employees found.\"\n}\n```",
+ "latency_s": 85.21,
+ "input_tokens": 2145,
+ "output_tokens": 656,
+ "thinking_tokens": 557
+}

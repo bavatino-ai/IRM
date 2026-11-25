@@ -1,0 +1,7 @@
+{
+ "text": "The following 6 employees speak Japanese with JLPT N3 proficiency:\n\n• 20534 – Dinh Trang Mai: Japanese - JLPT N3 [20534-education-0-0]\n• 20549 – Tong Bao Tuan: Japanese - JLPT N3 [20549-education-0-0]\n• 20205 – Vuong Khanh Son: Japanese - JLPT N3 [20205-education-0-0]\n• 20559 – Nguyen Huu Tin: Japanese - JLPT N3 [20559-education-0-0]\n• 20899 – Huynh Dat Phong: Japanese - JLPT N3 [20899-education-0-0]\n• 20974 – Vuong Minh Duc: Japanese - JLPT N3 [20974-education-0-0]",
+ "latency_s": 5.816,
+ "input_tokens": 1175,
+ "output_tokens": 969,
+ "thinking_tokens": 756
+}

@@ -1,0 +1,7 @@
+{
+ "text": "```json\n{\n  \"groundedness\": 1.0,\n  \"answer_relevance\": 1.0,\n  \"context_relevance\": 1.0,\n  \"correctness\": null,\n  \"refused\": false,\n  \"reason\": \"The answer accurately identifies all six employees mentioned in the context who worked on the 'Healthcare System' project, which explicitly handles electronic medical records and patient registration.\"\n}\n```",
+ "latency_s": 78.91,
+ "input_tokens": 1520,
+ "output_tokens": 572,
+ "thinking_tokens": 473
+}

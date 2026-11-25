@@ -1,0 +1,7 @@
+{
+ "text": "```json\n{\n    \"question\": \"Which employees speak Japanese with JLPT N3 proficiency?\",\n    \"noncommittal\": 0\n}\n```",
+ "latency_s": 37.077,
+ "input_tokens": 571,
+ "output_tokens": 336,
+ "thinking_tokens": 302
+}

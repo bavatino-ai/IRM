@@ -1,0 +1,7 @@
+{
+ "text": "```json\n{\n    \"question\": \"Which employees have delivered software for healthcare management, including electronic medical records and patient registration?\",\n    \"noncommittal\": 0\n}\n```",
+ "latency_s": 39.574,
+ "input_tokens": 642,
+ "output_tokens": 364,
+ "thinking_tokens": 324
+}

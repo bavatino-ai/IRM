@@ -1,0 +1,7 @@
+{
+ "text": "The following employees hold an IELTS 7.0 certificate.\n\n* 20680 – Huynh Diem Tien: English - IELTS 7.0 [20680-education-0-0]\n* 20319 – Luong Giang Uyen: English - IELTS 7.0 [20319-education-0-0]\n* 20888 – Pham Anh Tin: English - IELTS 7.0 [20888-education-0-0]\n* 20787 – Vuong Tam Hien: English - IELTS 7.0 [20787-education-0-0]\n* 20515 – Ly Thu Giang: English - IELTS 7.0 [20515-education-0-0]\n* 20479 – Nguyen Bich Le: English - IELTS 7.0 [20479-education-0-0]",
+ "latency_s": 3.71,
+ "input_tokens": 1182,
+ "output_tokens": 786,
+ "thinking_tokens": 571
+}

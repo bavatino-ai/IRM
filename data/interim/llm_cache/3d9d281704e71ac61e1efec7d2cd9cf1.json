@@ -1,0 +1,7 @@
+{
+ "text": "```json\n{\n    \"question\": \"Does Ta Long Binh know Golang?\",\n    \"noncommittal\": 0\n}\n```",
+ "latency_s": 309.78,
+ "input_tokens": 388,
+ "output_tokens": 503,
+ "thinking_tokens": 471
+}

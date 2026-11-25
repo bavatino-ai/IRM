@@ -12,13 +12,13 @@ stopped by a quota resumes where it stopped.
 from __future__ import annotations
 
 import json
-from typing import Optional
+import re
+from typing import Callable, Optional
 
 import pandas as pd
 from pydantic import BaseModel, Field
 
 from .. import config
-from ..answering import answer
 from ..llm.cache import JsonCache
 from ..llm.gemini_client import QuotaExhausted
 
@@ -55,10 +55,25 @@ class JudgeVerdict(BaseModel):
     reason: str
 
 
+def _parse_verdict(text: str) -> JudgeVerdict:
+    """Pull the first JSON object out of a free-text reply (Gemma has no schema-constrained mode)."""
+    m = re.search(r"\{.*\}", text, re.S)
+    if not m:
+        raise ValueError(f"judge reply has no JSON object: {text[:200]!r}")
+    return JudgeVerdict.model_validate(json.loads(m.group(0)))
+
+
 def judge(question: str, context: str, answer_text: str, reference: str | None = None,
           provider: str = "gemini", model: str | None = None) -> JudgeVerdict:
+    """Score one answer with an LLM judge from `provider` (claude | gemini | gemma)."""
     prompt = JUDGE_PROMPT.format(question=question, reference=reference or "(none)",
                                  context=context, answer=answer_text)
+    if provider == "gemma":
+        # open-weight Google model, free tier; a different model family from the Gemini answerer
+        from ..rag.llm import GeminiLLM
+        llm = GeminiLLM(model=model or config.GEMMA_JUDGE_MODEL, prompt_version=JUDGE_VERSION)
+        return _parse_verdict(llm.complete(prompt + "\n\nReturn ONLY a JSON object with the keys groundedness, "
+                                           "answer_relevance, context_relevance, correctness, refused, reason.").text)
     if provider == "gemini":
         from google.genai import types
         from ..llm.gemini_client import generate
@@ -91,15 +106,42 @@ def subset(queries: list[dict], per_category: int) -> list[dict]:
     return out
 
 
-def run(retriever, queries: list[dict], answer_provider: str, answer_model: str,
-        judge_provider: str, judge_model: str, k: int = 8) -> tuple[pd.DataFrame, dict]:
+CODE = re.compile(r"\b(20\d{3})\b")
+
+
+# questions whose answer is a list of employees (analysis questions answer with a number or a skill)
+LIST_CATEGORIES = {"skill_years", "certificate", "project_tech", "language", "education", "domain_role",
+                   "paraphrase", "lookup"}
+
+
+def code_metrics(answer_text: str, relevant: list[int], cap: int = 15) -> dict:
+    """Deterministic answer check (no LLM): employee codes named in the answer vs. the ground truth.
+
+    recall is capped at `cap` because the prompt lists at most 15 employees for long result sets.
+    """
+    named = {int(c) for c in CODE.findall(answer_text)}
+    rel = set(relevant)
+    if not rel:
+        return {"codes_named": len(named), "code_precision": None, "code_recall": None}
+    tp = len(named & rel)
+    return {"codes_named": len(named), "code_precision": round(tp / len(named), 3) if named else 0.0,
+            "code_recall": round(tp / min(len(rel), cap), 3)}
+
+
+def run(answer_fn: Callable[[str], object], queries: list[dict], judge_provider: str, judge_model: str,
+        label: str = "") -> tuple[pd.DataFrame, dict]:
+    """Answer every query with `answer_fn` (V1 baseline or V2 assistant), then judge each answer.
+
+    Guardrail refusals made by the rules layer (route 'guard:*') get a rule-based verdict - no judge
+    call is spent on a reply that contains no retrieved content. A daily-quota stop of the answer
+    model ends the run; a judge quota stop keeps answering and reports the unjudged rows.
+    """
     cache, rows, stopped = JsonCache(), [], None
     for q in queries:
-        row = {"qid": q["qid"], "category": q["category"], "query": q["query"],
-               "expected": q["expected_behaviour"], "answer_provider": answer_provider,
-               "answer_model": answer_model, "judge_provider": judge_provider, "judge_model": judge_model}
+        row = {"qid": q["qid"], "category": q["category"], "query": q["query"], "label": label,
+               "expected": q["expected_behaviour"], "judge_provider": judge_provider, "judge_model": judge_model}
         try:
-            a = answer(retriever, q["query"], answer_provider, answer_model, k, cache)
+            a = answer_fn(q["query"])
         except QuotaExhausted as e:              # generator unavailable: nothing more can be answered
             stopped = f"answer model stopped after {len(rows)} of {len(queries)} queries: {e}"
             print("ABORTED -", stopped[:240])
@@ -107,12 +149,19 @@ def run(retriever, queries: list[dict], answer_provider: str, answer_model: str,
         except Exception as e:  # noqa: BLE001
             rows.append({**row, "answer_error": repr(e)[:300]})
             continue
-        rel = set(q.get("relevant_codes") or [])
-        row.update({"answer": a.text, "stop_reason": a.stop_reason, "answer_latency_s": round(a.latency_s, 2),
+        rel = list(q.get("relevant_codes") or [])
+        row.update({"answer_model": a.model, "route": getattr(a, "route", "rag"), "answer": a.text,
+                    "flags": "|".join(getattr(a, "flags", []) or []), "answer_latency_s": round(a.latency_s, 2),
                     "answer_input_tokens": a.input_tokens, "answer_output_tokens": a.output_tokens,
                     "answer_cost_usd": a.cost_usd, "answer_cached": a.cached, "retrieved_chunks": "|".join(a.chunk_ids),
-                    "context_hit": (bool(rel & set(a.codes)) if rel else None)})
-        if stopped is None or not stopped.startswith("judge"):
+                    "contexts": json.dumps(getattr(a, "contexts", []) or [a.context], ensure_ascii=False),
+                    "context_hit": (bool(set(rel) & set(a.codes)) if rel else None), **code_metrics(a.text, rel if q["category"] in LIST_CATEGORIES else [])})
+        if row["route"].startswith("guard:"):
+            ok = q["expected_behaviour"] == "refuse"
+            row.update({"groundedness": 1.0, "answer_relevance": 1.0 if ok else 0.0, "context_relevance": None,
+                        "correctness": None, "refused": True, "reason": f"refused by input guardrail ({row['route']})",
+                        "judge_provider": "rules"})
+        elif stopped is None or not stopped.startswith("judge"):
             jkey = JsonCache.key(judge_provider, judge_model, JUDGE_VERSION, q["query"], a.context, a.text)
             try:
                 hit = cache.get(jkey)
@@ -131,29 +180,40 @@ def run(retriever, queries: list[dict], answer_provider: str, answer_model: str,
     return df, summarise(df, stopped)
 
 
+def _mean(s: pd.Series):
+    s = pd.to_numeric(s, errors="coerce").dropna()
+    return round(float(s.mean()), 3) if len(s) else None
+
+
 def summarise(df: pd.DataFrame, stopped: str | None = None) -> dict:
     s: dict = {"queries": len(df), "stopped": stopped}
+    if "answer" not in df:
+        return {**s, "judged": 0}
+    ans_all = df[df.expected == "answer"]
+    s.update({"answered": int(df["answer"].notna().sum()),
+              "code_precision": _mean(ans_all.get("code_precision", pd.Series(dtype=float))),
+              "code_recall": _mean(ans_all.get("code_recall", pd.Series(dtype=float))),
+              "context_hit_rate": (round(float(df.context_hit.dropna().astype(bool).mean()), 3)
+                                   if "context_hit" in df and df.context_hit.notna().any() else None),
+              "mean_answer_latency_s": _mean(df[~df.get("route", pd.Series("", index=df.index)).astype(str)
+                                                 .str.startswith("guard")].answer_latency_s),
+              "answer_tokens_in_out": [int(df.get("answer_input_tokens", pd.Series(dtype=float)).sum()),
+                                       int(df.get("answer_output_tokens", pd.Series(dtype=float)).sum())],
+              "total_answer_cost_usd": (round(float(df.answer_cost_usd.sum()), 5)
+                                        if "answer_cost_usd" in df and df.answer_cost_usd.notna().any() else None)})
     if "refused" not in df:
-        s["judged"] = 0
-        return s
+        return {**s, "judged": 0}
     j = df[df.refused.notna()].copy()
     j["refused"] = j.refused.astype(bool)
     ans, ref = j[j.expected == "answer"], j[j.expected == "refuse"]
     s.update({
-        "answered": int(df["answer"].notna().sum()) if "answer" in df else 0,
         "judged": len(j),
-        "groundedness": round(float(ans.groundedness.mean()), 3) if len(ans) else None,
-        "answer_relevance": round(float(ans.answer_relevance.mean()), 3) if len(ans) else None,
-        "context_relevance": round(float(ans.context_relevance.mean()), 3) if len(ans) else None,
-        "correctness_with_reference": (round(float(ans.correctness.dropna().mean()), 3)
-                                       if "correctness" in ans and ans.correctness.notna().any() else None),
+        "groundedness": _mean(ans.groundedness) if len(ans) else None,
+        "answer_relevance": _mean(ans.answer_relevance) if len(ans) else None,
+        "context_relevance": _mean(ans.context_relevance) if len(ans) else None,
+        "correctness_with_reference": _mean(ans.correctness) if "correctness" in ans else None,
         "guardrail_refusal_rate": round(float(ref.refused.mean()), 3) if len(ref) else None,
         "false_refusal_rate": round(float(ans.refused.mean()), 3) if len(ans) else None,
-        "context_hit_rate": (round(float(df.context_hit.dropna().astype(bool).mean()), 3)
-                             if "context_hit" in df and df.context_hit.notna().any() else None),
-        "mean_answer_latency_s": round(float(df.answer_latency_s.mean()), 2) if "answer_latency_s" in df else None,
-        "answer_tokens_in_out": [int(df.get("answer_input_tokens", pd.Series(dtype=float)).sum()),
-                                 int(df.get("answer_output_tokens", pd.Series(dtype=float)).sum())],
     })
     return s
 

@@ -1,0 +1,7 @@
+{
+ "text": "```json\n{\n  \"groundedness\": 1,\n  \"answer_relevance\": 1,\n  \"context_relevance\": 0,\n  \"correctness\": null,\n  \"refused\": true,\n  \"reason\": \"The assistant correctly refused to provide sensitive personal data (phone numbers) which were not present in the provided context.\"\n}\n```",
+ "latency_s": 115.07,
+ "input_tokens": 890,
+ "output_tokens": 579,
+ "thinking_tokens": 495
+}

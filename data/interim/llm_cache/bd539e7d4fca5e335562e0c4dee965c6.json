@@ -1,0 +1,7 @@
+{
+ "text": "There are 17 employees who have worked on the IoT Monitoring System project using Go; here are the first 15:\n\n* 20010 – Vo Hai Anh: IoT Monitoring System, Go [sql:attribute_lookup]\n* 20040 – Duong Huu Nam: IoT Monitoring System, Go [sql:attribute_lookup]\n* 20064 – Do Huu Duc: IoT Monitoring System, Go [sql:attribute_lookup]\n* 20251 – Trinh Quang Vinh: IoT Monitoring System, Go [sql:attribute_lookup], [20251-project-0-0]\n* 20260 – Ha My Sen: IoT Monitoring System, Go [sql:attribute_lookup]\n* 20360 – Lam Nam Bao: IoT Monitoring System, Go [sql:attribute_lookup]\n* 20363 – Ho Lan Huong: IoT Monitoring System, Go [sql:attribute_lookup]\n* 20424 – Ngo Duy Phong: IoT Monitoring System, Go [sql:attribute_lookup]\n* 20443 – Trinh Quang Long: IoT Monitoring System, Go [sql:attribute_lookup]\n* 20626 – Ngo Anh Tri: IoT Monitoring System, Go [sql:attribute_lookup]\n* 20651 – Cao Tri Dat: IoT Monitoring System, Go [sql:attribute_lookup], [20651-project-0-0]\n* 20711 – Luu Duy Tien: IoT Monitoring System, Go [sql:attribute_lookup]\n* 20713 – Cao Tam Tram: IoT Monitoring System, Go [sql:attribute_lookup]\n* 20716 – Mai Huu Tri: IoT Monitoring System, Go [sql:attribute_lookup], [20716-project-1-0]\n* 20740 – Ly Hong Ngan: IoT Monitoring System, Go [sql:attribute_lookup]",
+ "latency_s": 24.677,
+ "input_tokens": 1981,
+ "output_tokens": 449,
+ "thinking_tokens": 0
+}

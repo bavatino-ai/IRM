@@ -42,6 +42,9 @@ class Answer:
     stop_reason: str = ""
     cached: bool = False
     errors: list[str] = field(default_factory=list)
+    contexts: list[str] = field(default_factory=list)   # one entry per excerpt shown to the model (for Ragas)
+    route: str = "rag"                 # rag | sql:<tool>+rag | guard:<category>  (Version 2 assistant)
+    flags: list[str] = field(default_factory=list)   # output-guard flags (pii_redacted, no_citation, ...)
 
 
 def retrieve(retriever, query: str, k: int = 8) -> tuple[list[str], list[int], str]:
@@ -86,13 +89,15 @@ def answer(retriever, query: str, provider: str = "gemini", model: str | None = 
     ids, codes, context = retrieve(retriever, query, k)
     user = f"CONTEXT:\n{context}\n\nQUESTION: {query}"
     key = JsonCache.key(provider, model, PROMPT_VERSION, user)
+    contexts = [f"[{i}]\n{t}" for i, t in zip(ids, retriever.texts(ids))]   # one entry per excerpt (Ragas)
     if cache and (hit := cache.get(key)):
         return Answer(hit["text"], ids, codes, context, provider, model, hit["latency_s"], hit["input_tokens"],
                       hit["output_tokens"], cost(model, hit["input_tokens"], hit["output_tokens"]),
-                      hit["stop_reason"], True)
+                      hit["stop_reason"], True, contexts=contexts, route="v1:hybrid")
     t0 = time.perf_counter()
     text, i, o, stop = (_claude if provider == "claude" else _gemini)(model, user)
-    a = Answer(text, ids, codes, context, provider, model, time.perf_counter() - t0, i, o, cost(model, i, o), stop)
+    a = Answer(text, ids, codes, context, provider, model, time.perf_counter() - t0, i, o, cost(model, i, o), stop,
+               contexts=contexts, route="v1:hybrid")
     if cache:
         cache.put(key, {"text": text, "latency_s": a.latency_s, "input_tokens": i, "output_tokens": o,
                         "stop_reason": stop})

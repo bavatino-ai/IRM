@@ -1,0 +1,125 @@
+{
+ "extraction": {
+  "employee_code": 20959,
+  "full_name": "Vo Thuy Chau",
+  "position": "Senior Backend Developer",
+  "current_project": "E-commerce Platform",
+  "primary_stack": "Backend Developer",
+  "total_experience_years": 9,
+  "business_domain": "Finance",
+  "skills": [
+   {
+    "name": "C#",
+    "years": 5.5
+   },
+   {
+    "name": "Golang",
+    "years": 2.0
+   },
+   {
+    "name": "HTML",
+    "years": 6.5
+   },
+   {
+    "name": "CSS",
+    "years": 6.5
+   },
+   {
+    "name": ".NET",
+    "years": 5.5
+   }
+  ],
+  "frameworks": [
+   "Bootstrap",
+   "Vue.js",
+   ".NET Core",
+   "Blazor",
+   "Svelte",
+   "Go"
+  ],
+  "databases": [
+   "SQL Server",
+   "TimescaleDB"
+  ],
+  "languages": [
+   {
+    "language": "English",
+    "level": "IELTS 8.0"
+   },
+   {
+    "language": "Korean",
+    "level": "TOPIK Level 3"
+   }
+  ],
+  "certificates": [
+   {
+    "name": "AWS Certified Developer - Associate",
+    "year": 2018
+   }
+  ],
+  "education": {
+   "degree_level": "Bachelor's Degree",
+   "major": "Computer Science",
+   "school": "Hanoi University of Science and Technology",
+   "start_year": 2006,
+   "graduation_year": 2010
+  },
+  "projects": [
+   {
+    "name": "E-commerce Platform",
+    "role": "Senior Developer",
+    "technologies": [
+     "Blazor",
+     ".NET Core",
+     "SQL Server"
+    ],
+    "period": "08/2024 – Now"
+   },
+   {
+    "name": "AI Chatbot",
+    "role": "Senior Developer",
+    "technologies": [
+     "Svelte",
+     "Go",
+     "TimescaleDB"
+    ],
+    "period": "08/2022 – 07/2024"
+   },
+   {
+    "name": "Fintech App",
+    "role": "Senior Developer",
+    "technologies": [
+     "Blazor",
+     ".NET Core",
+     "SQL Server"
+    ],
+    "period": "03/2021 – 07/2022"
+   },
+   {
+    "name": "Learning Management System",
+    "role": "Senior Developer",
+    "technologies": [
+     "Blazor",
+     ".NET Core",
+     "SQL Server"
+    ],
+    "period": "01/2019 – 02/2021"
+   },
+   {
+    "name": "ERP Solution",
+    "role": "Senior Developer",
+    "technologies": [
+     "Blazor",
+     ".NET Core",
+     "SQL Server"
+    ],
+    "period": "12/2017 – 12/2018"
+   }
+  ]
+ },
+ "raw_text": "{\"employee_code\":20959,\"full_name\":\"Vo Thuy Chau\",\"position\":\"Senior Backend Developer\",\"current_project\":\"E-commerce Platform\",\"primary_stack\":\"Backend Developer\",\"total_experience_years\":9,\"business_domain\":\"Finance\",\"skills\":[{\"name\":\"C#\",\"years\":5.5},{\"name\":\"Golang\",\"years\":2},{\"name\":\"HTML\",\"years\":6.5},{\"name\":\"CSS\",\"years\":6.5},{\"name\":\".NET\",\"years\":5.5}],\"frameworks\":[\"Bootstrap\",\"Vue.js\",\".NET Core\",\"Blazor\",\"Svelte\",\"Go\"],\"databases\":[\"SQL Server\",\"TimescaleDB\"],\"languages\":[{\"language\":\"English\",\"level\":\"IELTS 8.0\"},{\"language\":\"Korean\",\"level\":\"TOPIK Level 3\"}],\"certificates\":[{\"name\":\"AWS Certified Developer - Associate\",\"year\":2018}],\"education\":{\"degree_level\":\"Bachelor's Degree\",\"major\":\"Computer Science\",\"school\":\"Hanoi University of Science and Technology\",\"start_year\":2006,\"graduation_year\":2010},\"projects\":[{\"name\":\"E-commerce Platform\",\"role\":\"Senior Developer\",\"technologies\":[\"Blazor\",\".NET Core\",\"SQL Server\"],\"period\":\"08/2024 – Now\"},{\"name\":\"AI Chatbot\",\"role\":\"Senior Developer\",\"technologies\":[\"Svelte\",\"Go\",\"TimescaleDB\"],\"period\":\"08/2022 – 07/2024\"},{\"name\":\"Fintech App\",\"role\":\"Senior Developer\",\"technologies\":[\"Blazor\",\".NET Core\",\"SQL Server\"],\"period\":\"03/2021 – 07/2022\"},{\"name\":\"Learning Management System\",\"role\":\"Senior Developer\",\"technologies\":[\"Blazor\",\".NET Core\",\"SQL Server\"],\"period\":\"01/2019 – 02/2021\"},{\"name\":\"ERP Solution\",\"role\":\"Senior Developer\",\"technologies\":[\"Blazor\",\".NET Core\",\"SQL Server\"],\"period\":\"12/2017 – 12/2018\"}]}",
+ "latency_s": 35.62565449997783,
+ "input_tokens": 1184,
+ "output_tokens": 2239,
+ "errors": []
+}

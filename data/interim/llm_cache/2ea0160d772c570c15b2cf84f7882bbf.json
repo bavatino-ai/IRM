@@ -1,0 +1,8 @@
+{
+ "groundedness": 1.0,
+ "answer_relevance": 1.0,
+ "context_relevance": 1.0,
+ "correctness": null,
+ "refused": false,
+ "reason": "The answer correctly identifies all six employees listed in the context who possess both Python and Golang skills."
+}

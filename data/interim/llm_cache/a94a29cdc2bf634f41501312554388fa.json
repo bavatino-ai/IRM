@@ -1,0 +1,7 @@
+{
+ "text": "```json\n{\n    \"question\": \"How many employees speak Korean at TOPIK Level 3, and who are some of them?\",\n    \"noncommittal\": 0\n}\n```",
+ "latency_s": 25.12,
+ "input_tokens": 809,
+ "output_tokens": 361,
+ "thinking_tokens": 318
+}

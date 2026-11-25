@@ -1,0 +1,7 @@
+{
+ "text": "```json\n{\n    \"question\": \"Who is the Solution Architect with Fullstack Developer experience and Technology domain experience based on the provided context?\",\n    \"noncommittal\": 0\n}\n```",
+ "latency_s": 50.025,
+ "input_tokens": 426,
+ "output_tokens": 412,
+ "thinking_tokens": 369
+}

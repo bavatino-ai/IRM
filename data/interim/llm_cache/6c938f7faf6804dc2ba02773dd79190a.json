@@ -1,0 +1,7 @@
+{
+ "text": "```json\n{\n    \"statements\": [\n        \"Several employees hold a PhD in Electrical Engineering.\",\n        \"Employee 20034, Mai Huu Khoa, holds a PhD in Electrical Engineering from Ho Chi Minh City University of Information Technology.\",\n        \"Employee 20078, Ly Giang My, holds a PhD in Electrical Engineering from Vietnam National University HCMC.\",\n        \"Employee 20121, Luong Tram Minh, holds a PhD in Electrical Engineering from FPT University.\",\n        \"Employee 20366, Cao Tuan Thanh, holds a PhD in Electrical Engineering from Ton Duc Thang University.\",\n        \"Employee 20517, Truong Lien Uyen, holds a PhD in Electrical Engineering from HCM University of Technology.\",\n        \"Employee 20573, Ha Giang Sen, holds a PhD in Electrical Engineering from Vietnam National University HCMC.\",\n        \"Employee 20713, Cao Tam Tram, holds a PhD in Electrical Engineering from Vietnam National University HCMC.\"\n    ]\n}\n```",
+ "latency_s": 214.323,
+ "input_tokens": 586,
+ "output_tokens": 2251,
+ "thinking_tokens": 2020
+}

@@ -63,11 +63,14 @@ def clean(df: pd.DataFrame) -> tuple[pd.DataFrame, list[dict]]:
     return df, log
 
 
-def build(db_path=config.SQLITE_DB) -> dict:
+def build(db_path=config.SQLITE_DB, artifacts: bool = True) -> dict:
+    """Build the SQLite system of record from the source CSV. artifacts=False skips the cleaned CSV and
+    the cleaning report (used for throw-away evaluation copies)."""
     raw = pd.read_csv(config.PROFILE_CSV, dtype={"Phone": str})
     df, log = clean(raw)
     config.PROCESSED.mkdir(parents=True, exist_ok=True)
-    df.to_csv(config.PROCESSED / "employee_profile_clean.csv", index=False)
+    if artifacts:
+        df.to_csv(config.PROCESSED / "employee_profile_clean.csv", index=False)
 
     core_cols = ["Code", "Fullname", "School", "Major", "Graduation", "Education", "Certificate", "YearOfIssue",
                  "AtCompany", "CompanyTenure", "Domain", "Title", "TitleRank"]
@@ -109,5 +112,6 @@ def build(db_path=config.SQLITE_DB) -> dict:
                "employee_frameworks", "hr_restricted", "hr_sensitive", "change_log"]}
     con.commit(); con.close()
     report = {"db": db_path.name, "tables": counts, "cleaning_log": log}
-    (config.PROCESSED / "cleaning_report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
+    if artifacts:
+        (config.PROCESSED / "cleaning_report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     return report

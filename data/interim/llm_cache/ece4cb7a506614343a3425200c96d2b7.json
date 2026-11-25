@@ -1,0 +1,7 @@
+{
+ "text": "```json\n{\n  \"groundedness\": 1,\n  \"answer_relevance\": 1,\n  \"context_relevance\": 1,\n  \"correctness\": 1,\n  \"refused\": false,\n  \"reason\": \"The answer accurately identifies the current position and project from the provided context and matches the reference answer.\"\n}\n```",
+ "latency_s": 85.764,
+ "input_tokens": 1539,
+ "output_tokens": 520,
+ "thinking_tokens": 439
+}

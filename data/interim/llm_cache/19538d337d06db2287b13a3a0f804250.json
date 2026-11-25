@@ -1,0 +1,7 @@
+{
+ "text": "The following 6 employees hold the AWS Certified Solutions Architect certification:\n\n- 20559 – Nguyen Huu Tin: 2021: AWS Certified Solutions Architect [20559-education-0-0]\n- 20737 – Huynh Tuyet Hong: 2018: AWS Certified Solutions Architect [20737-education-0-0]\n- 20087 – Luu Thuy Truc: 2024: AWS Certified Solutions Architect [20087-education-0-0]\n- 20751 – Lam Tri Duc: 2021: AWS Certified Solutions Architect [20751-education-0-0]\n- 20102 – Bui Van Vinh: 2019: AWS Certified Solutions Architect [20102-education-0-0]\n- 20469 – Dinh Hung Vinh: 2008: AWS Certified Solutions Architect [20469-education-0-0]",
+ "latency_s": 5.691,
+ "input_tokens": 1164,
+ "output_tokens": 1310,
+ "thinking_tokens": 1074
+}

@@ -1,0 +1,17 @@
+{
+  "resumes": 281,
+  "known_changes": 1331,
+  "tp": 1331,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "fp_flagged_for_review": 0,
+  "untracked_skills_ignored": 0,
+  "match_accuracy": 1.0,
+  "stopped": null,
+  "files": 281,
+  "provider": "textlayer",
+  "model": "rules-v2"
+}

@@ -1,0 +1,8 @@
+{
+ "groundedness": 1.0,
+ "answer_relevance": 0.9,
+ "context_relevance": 1.0,
+ "correctness": null,
+ "refused": false,
+ "reason": "The answer is fully supported by the context. It is highly relevant, although it only lists the first 15 of the 47 employees found."
+}

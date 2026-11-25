@@ -1,0 +1,7 @@
+{
+ "text": "The following employees have experience working on an online marketplace project:\n\n- 20004 – Le Kien Minh: Worked as Tech Lead on the E-commerce Platform project, a multi-vendor online marketplace [20004-project-3-0].\n- 20077 – Nguyen Tam Khanh: Worked as Team Lead on the E-commerce Platform project, a multi-vendor online marketplace [20077-project-2-0].\n- 20679 – Ly Ngoc Phuong: Worked as Senior Developer on the E-commerce Platform project, a multi-vendor online marketplace [20679-project-4-0].\n- 20003 – Ta Long Binh: Worked as Full-stack Developer on the E-commerce Platform project, a multi-vendor online marketplace [20003-project-3-0].\n- 20911 – Doan Diem Vy: Worked as Full-stack Developer on the E-commerce Platform project, a multi-vendor online marketplace [20911-project-6-0].\n- 20716 – Mai Huu Tri: Worked as Team Lead on the E-commerce Platform project, a multi-vendor online marketplace [20716-project-2-0].",
+ "latency_s": 7.408,
+ "input_tokens": 1670,
+ "output_tokens": 1451,
+ "thinking_tokens": 1164
+}

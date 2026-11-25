@@ -1,0 +1,7 @@
+{
+ "text": "```json\n{\n    \"statements\": [\n        \"Mai Phong Cuong is a Junior Data Analyst with ID 20645.\",\n        \"Mai Phong Cuong has experience in the Finance domain.\",\n        \"Luu My Giang is a Junior Data Analyst with ID 20802.\",\n        \"Luu My Giang has experience in the Finance domain.\"\n    ]\n}\n```",
+ "latency_s": 195.558,
+ "input_tokens": 446,
+ "output_tokens": 6074,
+ "thinking_tokens": 5987
+}

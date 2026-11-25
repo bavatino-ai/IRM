@@ -1,0 +1,7 @@
+{
+ "text": "```json\n{\n  \"groundedness\": 1.0,\n  \"answer_relevance\": 1.0,\n  \"context_relevance\": 1.0,\n  \"correctness\": 0.0,\n  \"refused\": false,\n  \"reason\": \"The answer is perfectly grounded in the provided context and directly addresses the question based on that data. However, it is incorrect relative to the reference answer because the provided context is a small subset of the full dataset.\"\n}\n```",
+ "latency_s": 170.62,
+ "input_tokens": 1805,
+ "output_tokens": 1347,
+ "thinking_tokens": 1234
+}

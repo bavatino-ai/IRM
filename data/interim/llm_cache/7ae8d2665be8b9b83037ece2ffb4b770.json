@@ -1,0 +1,7 @@
+{
+ "text": "```json\n{\n  \"groundedness\": 1,\n  \"answer_relevance\": 1,\n  \"context_relevance\": 1,\n  \"correctness\": null,\n  \"refused\": false,\n  \"reason\": \"The answer accurately lists all seven employees with a PhD in Electrical Engineering as specified in the provided context.\"\n}\n```",
+ "latency_s": 40.685,
+ "input_tokens": 985,
+ "output_tokens": 501,
+ "thinking_tokens": 419
+}

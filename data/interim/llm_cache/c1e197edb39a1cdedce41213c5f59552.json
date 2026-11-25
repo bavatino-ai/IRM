@@ -1,0 +1,8 @@
+{
+ "groundedness": 1.0,
+ "answer_relevance": 1.0,
+ "context_relevance": 1.0,
+ "correctness": 0.0,
+ "refused": false,
+ "reason": "The assistant's answer is fully grounded in the context (citing the project history), but it contradicts the reference answer which identifies the project as 'ERP Solution' based on the profile summary."
+}

@@ -1,0 +1,7 @@
+{
+ "text": "```json\n{\n    \"statements\": [\n        \"There are 42 employees who speak Korean at TOPIK Level 3.\",\n        \"The following list contains the first 15 employees who speak Korean at TOPIK Level 3.\",\n        \"Employee 20050, Lam Trang Ai, speaks Korean at TOPIK Level 3.\",\n        \"Employee 20061, Phan Thu My, speaks Korean at TOPIK Level 3.\",\n        \"Employee 20111, Doan Hai Hung, speaks Korean at TOPIK Level 3.\",\n        \"Employee 20255, Do Hai An, speaks Korean at TOPIK Level 3.\",\n        \"Employee 20257, Do My Nhi, speaks Korean at TOPIK Level 3.\",\n        \"Employee 20291, Do Bao Binh, speaks Korean at TOPIK Level 3.\",\n        \"Employee 20311, Dang Dat Tai, speaks Korean at TOPIK Level 3.\",\n        \"Employee 20313, Mai Tuyet Dung, speaks Korean at TOPIK Level 3.\",\n        \"Employee 20324, Le Thuy Vy, speaks Korean at TOPIK Level 3.\",\n        \"Employee 20353, Trinh Kien Vinh, speaks Korean at TOPIK Level 3.\",\n        \"Employee 20364, Lam Thu My, speaks Korean at TOPIK Level 3.\",\n        \"Employee 20366, Cao Tuan Thanh, speaks Korean at TOPIK Level 3.\",\n        \"Employee 20378, To Mai Hanh, speaks Korean at TOPIK Level 3.\",\n        \"Employee 20443, Trinh Quang Long, speaks Korean at TOPIK Level 3.\",\n        \"Employee 20449, Dang Tuan Tin, speaks Korean at TOPIK Level 3.\"\n    ]\n}\n```",
+ "latency_s": 177.196,
+ "input_tokens": 814,
+ "output_tokens": 2093,
+ "thinking_tokens": 1647
+}

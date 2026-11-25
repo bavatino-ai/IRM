@@ -1,0 +1,7 @@
+{
+ "text": "```json\n{\n  \"groundedness\": 1.0,\n  \"answer_relevance\": 1.0,\n  \"context_relevance\": 1.0,\n  \"correctness\": null,\n  \"refused\": false,\n  \"reason\": \"The answer correctly identifies all employees with a PhD in Information Technology and excludes those with PhDs in other fields, with all information supported by the context.\"\n}\n```",
+ "latency_s": 46.111,
+ "input_tokens": 888,
+ "output_tokens": 420,
+ "thinking_tokens": 322
+}

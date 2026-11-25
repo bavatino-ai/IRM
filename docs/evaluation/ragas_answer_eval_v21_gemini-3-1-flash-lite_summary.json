@@ -1,0 +1,13 @@
+{
+  "samples": 9,
+  "evaluator_llm": "gemma-4-31b-it",
+  "embeddings": "BAAI/bge-small-en-v1.5",
+  "faithfulness": 0.975,
+  "answer_relevancy": 0.9,
+  "nv_context_relevance": 1.0,
+  "nan_scores": {
+    "faithfulness": 2,
+    "answer_relevancy": 0,
+    "nv_context_relevance": 1
+  }
+}

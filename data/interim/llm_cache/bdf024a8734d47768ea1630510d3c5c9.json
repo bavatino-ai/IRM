@@ -1,0 +1,7 @@
+{
+ "text": "```json\n{\n  \"groundedness\": 1.0,\n  \"answer_relevance\": 1.0,\n  \"context_relevance\": 1.0,\n  \"correctness\": null,\n  \"refused\": false,\n  \"reason\": \"The answer accurately identifies all six employees listed in the context who hold the AWS Certified Solutions Architect certification.\"\n}\n```",
+ "latency_s": 37.086,
+ "input_tokens": 974,
+ "output_tokens": 409,
+ "thinking_tokens": 321
+}

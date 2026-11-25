@@ -1,0 +1,7 @@
+{
+ "text": "```json\n{\n    \"question\": \"Which employees worked on the Learning Management System project using NestJS?\",\n    \"noncommittal\": 0\n}\n```",
+ "latency_s": 53.426,
+ "input_tokens": 600,
+ "output_tokens": 394,
+ "thinking_tokens": 358
+}

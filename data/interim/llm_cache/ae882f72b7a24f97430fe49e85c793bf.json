@@ -1,0 +1,7 @@
+{
+ "text": "Here are the employees who hold a PhD in Information Technology:\n\n* 20064 – Do Huu Duc: PhD in Information Technology in Ton Duc Thang University [20064-education-0-0]\n* 20883 – Luong Khanh Quang: PhD in Information Technology in Vietnam National University HCMC [20883-education-0-0]\n* 20836 – Doan Bich Tien: PhD in Information Technology in HCM University of Technology [20836-education-0-0]\n* 20522 – Vuong Lan Bich: PhD in Information Technology in Vietnam National University HCMC [20522-education-0-0]",
+ "latency_s": 17.345,
+ "input_tokens": 1154,
+ "output_tokens": 851,
+ "thinking_tokens": 691
+}

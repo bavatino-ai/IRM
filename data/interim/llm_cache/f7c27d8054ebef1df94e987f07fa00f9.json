@@ -1,0 +1,7 @@
+{
+ "text": "There are 21 employees who hold the Oracle Java SE 11 Developer certification; here are the first 15:\n\n* 20055 – Huynh Lien Tien: Oracle Java SE 11 Developer [sql:attribute_lookup]\n* 20067 – Pham Van Tuan: Oracle Java SE 11 Developer [sql:attribute_lookup], [20067-education-0-0]\n* 20071 – Vuong Tuyet Xuan: Oracle Java SE 11 Developer [sql:attribute_lookup], [20071-education-0-0]\n* 20248 – Nguyen Quang Thang: Oracle Java SE 11 Developer [sql:attribute_lookup]\n* 20262 – Vo Thu Tram: Oracle Java SE 11 Developer [sql:attribute_lookup]\n* 20300 – Luong Van Binh: Oracle Java SE 11 Developer [sql:attribute_lookup]\n* 20353 – Trinh Kien Vinh: Oracle Java SE 11 Developer [sql:attribute_lookup]\n* 20372 – Cao Thu Dung: Oracle Java SE 11 Developer [sql:attribute_lookup]\n* 20378 – To Mai Hanh: Oracle Java SE 11 Developer [sql:attribute_lookup]\n* 20424 – Ngo Duy Phong: Oracle Java SE 11 Developer [sql:attribute_lookup]\n* 20465 – Bui Tram Hong: Oracle Java SE 11 Developer [sql:attribute_lookup]\n* 20526 – Phan Dung Bao: Oracle Java SE 11 Developer [sql:attribute_lookup]\n* 20679 – Ly Ngoc Phuong: Oracle Java SE 11 Developer [sql:attribute_lookup]\n* 20689 – Nguyen Dung Anh: Oracle Java SE 11 Developer [sql:attribute_lookup]\n* 20711 – Luu Duy Tien: Oracle Java SE 11 Developer [sql:attribute_lookup], [20711-education-0-0]",
+ "latency_s": 28.254,
+ "input_tokens": 1699,
+ "output_tokens": 483,
+ "thinking_tokens": 0
+}

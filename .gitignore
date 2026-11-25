@@ -6,7 +6,7 @@ venv/
 __pycache__/
 *.pyc
 .pytest_cache/
-.ipynb_checkpoints/
+.ipynb_checkpoints/ 
 # regenerable artefacts (rebuild with run.py)
 data/interim/*
 # ...except the Gemini response cache: lets the evaluator replay the Week 1
@@ -15,3 +15,7 @@ data/interim/*
 data/processed/irm.db
 *.log
 .DS_Store
+# Gemini embedding cache (resumable build, regenerable; can exceed 20 MB)
+data/index/gemini_embedding_cache.joblib
+# Streamlit uploads
+data/interim/uploads/

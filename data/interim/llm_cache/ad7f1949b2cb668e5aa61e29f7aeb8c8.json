@@ -1,0 +1,7 @@
+{
+ "text": "There are 47 employees with at least 5 years of Python experience, so the first 15 are listed below [sql:skill_threshold].\n\n- 20293 – Mai Dung Le: 10.5 yrs Python [sql:skill_threshold]\n- 20068 – Ta Bich Linh: 9.5 yrs Python [sql:skill_threshold]\n- 20004 – Le Kien Minh: 9 yrs Python [sql:skill_threshold]\n- 20469 – Dinh Hung Vinh: 9 yrs Python [sql:skill_threshold]\n- 20523 – Bui Hung Tuan: 8.5 yrs Python [sql:skill_threshold]\n- 20297 – Luu Mai Hong: 8 yrs Python [sql:skill_threshold]\n- 20200 – Le Anh Quang: 7.5 yrs Python [sql:skill_threshold]\n- 20543 – Cao Van Anh: 7.5 yrs Python [sql:skill_threshold]\n- 20721 – Ha Tam Tram: 7.5 yrs Python [sql:skill_threshold]\n- 20837 – Trinh Lien Dung: 7.5 yrs Python [sql:skill_threshold]\n- 20899 – Huynh Dat Phong: 7.5 yrs Python [sql:skill_threshold]\n- 20910 – Pham Tri Phong: 7.5 yrs Python [sql:skill_threshold]\n- 20214 – Doan Lan Xuan: 7 yrs Python [sql:skill_threshold]\n- 20245 – Vo Anh Sen: 7 yrs Python [sql:skill_threshold]\n- 20449 – Dang Tuan Tin: 7 yrs Python [sql:skill_threshold]",
+ "latency_s": 23.313,
+ "input_tokens": 2216,
+ "output_tokens": 1721,
+ "thinking_tokens": 1302
+}

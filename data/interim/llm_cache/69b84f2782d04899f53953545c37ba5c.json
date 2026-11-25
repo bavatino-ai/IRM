@@ -1,0 +1,7 @@
+{
+ "text": "Here are the employees who worked on a Learning Management System project using NestJS.\n\n- 20924 – Tran Minh Hoang: Worked on the Learning Management System project using NestJS [20924-project-0-0].\n- 20515 – Ly Thu Giang: Worked on the Learning Management System project using NestJS [20515-project-3-0].\n- 20412 – Luong Hoang Tin: Worked on the Learning Management System project using NestJS [20412-project-5-0].\n- 20522 – Vuong Lan Bich: Worked on the Learning Management System project using NestJS [20522-project-5-0].\n- 20775 – Ho Dung Sen: Worked on the Learning Management System project using NestJS [20775-project-5-0].\n- 20825 – Duong Anh Sen: Worked on the Learning Management System project using NestJS [20825-project-4-0].",
+ "latency_s": 5.563,
+ "input_tokens": 1764,
+ "output_tokens": 1287,
+ "thinking_tokens": 1050
+}

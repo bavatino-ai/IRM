@@ -1,0 +1,7 @@
+{
+ "text": "```json\n{\n    \"statements\": [\n        \"Six employees hold a PhD in Electrical Engineering.\",\n        \"Truong Lien Uyen (employee ID 20517) earned a PhD in Electrical Engineering from HCM University of Technology between 2008 and 2012.\",\n        \"Cao Tuan Thanh (employee ID 20366) earned a PhD in Electrical Engineering from Ton Duc Thang University between 2000 and 2004.\",\n        \"Mai Huu Khoa (employee ID 20034) earned a PhD in Electrical Engineering from Ho Chi Minh City University of Information Technology between 2011 and 2015.\",\n        \"Ly Giang My (employee ID 20078) earned a PhD in Electrical Engineering from Vietnam National University HCMC between 2014 and 2018.\",\n        \"Luong Tram Minh (employee ID 20121) earned a PhD in Electrical Engineering from FPT University between 2016 and 2020.\",\n        \"Ha Giang Sen (employee ID 20573) earned a PhD in Electrical Engineering from Vietnam National University HCMC between 2014 and 2018.\"\n    ]\n}\n```",
+ "latency_s": 281.85,
+ "input_tokens": 666,
+ "output_tokens": 1668,
+ "thinking_tokens": 1388
+}

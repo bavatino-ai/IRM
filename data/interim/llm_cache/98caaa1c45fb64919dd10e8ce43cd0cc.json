@@ -1,0 +1,7 @@
+{
+ "text": "The following employees have at least 5 years of Python experience:\n\n* 20066 – To Bao Long [20066-skills-0-0]\n* 20068 – Ta Bich Linh [20068-skills-0-0]\n* 20798 – Vo Bich Mai [20798-skills-0-0]\n* 20236 – Doan Hong Thuy [20236-skills-0-0]\n* 20185 – Hoang Tri Tin [20185-skills-0-0]",
+ "latency_s": 2.4191577999736182,
+ "input_tokens": 1261,
+ "output_tokens": 141,
+ "stop_reason": ""
+}

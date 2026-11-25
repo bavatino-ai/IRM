@@ -78,16 +78,50 @@ def rrf(rankings: list[list[str]], k: int = 60) -> list[tuple[str, float]]:
 
 
 class HybridRetriever:
-    def __init__(self, collection, embedder: Embedder, bm25: BM25Index, k_each: int = 50):
+    """Dense (Chroma) + sparse (BM25) retrieval fused by RRF, with optional cross-encoder reranking.
+
+    Modes used by the evaluation: dense | sparse | hybrid | dense_rerank | hybrid_rerank.
+    """
+
+    def __init__(self, collection, embedder: Embedder, bm25: BM25Index, k_each: int = 50, reranker=None,
+                 n_candidates: int = 50):
         self.col, self.emb, self.bm25, self.k = collection, embedder, bm25, k_each
+        self.reranker, self.n_candidates = reranker, n_candidates
+        self._qcache: dict[str, list[float]] = {}          # query embeddings reused across modes
+        self._texts: dict[str, str] = {}
+
+    def _qemb(self, query: str) -> list[float]:
+        if query not in self._qcache:
+            self._qcache[query] = self.emb.embed_query(query).tolist()
+        return self._qcache[query]
 
     def dense(self, query: str, k: int | None = None, where: dict | None = None) -> list[str]:
-        r = self.col.query(query_embeddings=[self.emb.embed_query(query).tolist()], n_results=k or self.k,
-                           where=where)
+        r = self.col.query(query_embeddings=[self._qemb(query)], n_results=k or self.k, where=where)
         return r["ids"][0]
 
     def sparse(self, query: str, k: int | None = None) -> list[str]:
         return [i for i, _ in self.bm25.search(query, k or self.k)]
 
     def hybrid(self, query: str, k: int | None = None) -> list[str]:
+        # RRF uses ranks only, so the two score scales (cosine vs BM25) never need calibrating
         return [i for i, _ in rrf([self.dense(query), self.sparse(query)])][: k or self.k]
+
+    def texts(self, ids: list[str]) -> list[str]:
+        missing = [i for i in ids if i not in self._texts]
+        if missing:
+            got = self.col.get(ids=missing, include=["documents"])
+            self._texts.update(dict(zip(got["ids"], got["documents"])))
+        return [self._texts[i] for i in ids]
+
+    def _rerank(self, query: str, cands: list[str], k: int | None) -> list[str]:
+        if self.reranker is None:
+            raise RuntimeError("no reranker configured")
+        top = cands[: self.n_candidates]
+        ranked = [i for i, _ in self.reranker.rerank(query, top, self.texts(top))]
+        return (ranked + [i for i in cands if i not in set(top)])[: k or len(cands)]
+
+    def hybrid_rerank(self, query: str, k: int | None = None) -> list[str]:
+        return self._rerank(query, self.hybrid(query, max(self.n_candidates, k or 0)), k)
+
+    def dense_rerank(self, query: str, k: int | None = None) -> list[str]:
+        return self._rerank(query, self.dense(query, max(self.n_candidates, k or 0)), k)

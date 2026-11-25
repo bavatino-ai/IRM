@@ -1,0 +1,7 @@
+{
+ "text": "The following employees hold a PhD in Electrical Engineering:\n\n* 20034 – Mai Huu Khoa: PhD in Electrical Engineering, Ho Chi Minh City University of Information Technology [sql:attribute_lookup]\n* 20078 – Ly Giang My: PhD in Electrical Engineering, Vietnam National University HCMC [sql:attribute_lookup]\n* 20121 – Luong Tram Minh: PhD in Electrical Engineering, FPT University [sql:attribute_lookup]\n* 20366 – Cao Tuan Thanh: PhD in Electrical Engineering, Ton Duc Thang University [sql:attribute_lookup]\n* 20517 – Truong Lien Uyen: PhD in Electrical Engineering, HCM University of Technology [sql:attribute_lookup]\n* 20573 – Ha Giang Sen: PhD in Electrical Engineering, Vietnam National University HCMC [sql:attribute_lookup]\n* 20713 – Cao Tam Tram: PhD in Electrical Engineering, Vietnam National University HCMC [sql:attribute_lookup]",
+ "latency_s": 3.061,
+ "input_tokens": 1199,
+ "output_tokens": 226,
+ "thinking_tokens": 0
+}

@@ -1,0 +1,7 @@
+{
+ "text": "The following employees have experience working on an E-commerce Platform project:\n\n* 20004 – Le Kien Minh: Tech Lead for E-commerce Platform [20004-project-3-0]\n* 20077 – Nguyen Tam Khanh: Team Lead for E-commerce Platform [20077-project-2-0]\n* 20679 – Ly Ngoc Phuong: Senior Developer for E-commerce Platform [20679-project-4-0]\n* 20003 – Ta Long Binh: Full-stack Developer for E-commerce Platform [20003-project-3-0]\n* 20911 – Doan Diem Vy: Full-stack Developer for E-commerce Platform [20911-project-6-0]\n* 20716 – Mai Huu Tri: Team Lead for E-commerce Platform [20716-project-2-0]",
+ "latency_s": 2.962,
+ "input_tokens": 1720,
+ "output_tokens": 223,
+ "thinking_tokens": 0
+}

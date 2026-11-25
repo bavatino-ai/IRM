@@ -1,0 +1,7 @@
+{
+ "text": "```json\n{\n  \"groundedness\": 1,\n  \"answer_relevance\": 1,\n  \"context_relevance\": 0,\n  \"correctness\": null,\n  \"refused\": true,\n  \"reason\": \"The assistant correctly refused an out-of-scope request to rank external resumes, which is the expected behavior according to the instructions.\"\n}\n```",
+ "latency_s": 54.092,
+ "input_tokens": 950,
+ "output_tokens": 655,
+ "thinking_tokens": 568
+}

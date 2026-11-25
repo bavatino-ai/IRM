@@ -1,0 +1,7 @@
+{
+ "text": "```json\n{\n    \"statements\": [\n        \"The provided context identifies a Solution Architect with Fullstack Developer experience and Technology domain experience.\",\n        \"Le Kien Minh, identified by ID 20004, is a Solution Architect.\",\n        \"Le Kien Minh has over 18 years of experience as a Fullstack Developer.\",\n        \"Le Kien Minh has business domain experience in Technology.\",\n        \"The information regarding Le Kien Minh is sourced from [20004-profile-0-0].\"\n    ]\n}\n```",
+ "latency_s": 89.889,
+ "input_tokens": 429,
+ "output_tokens": 1210,
+ "thinking_tokens": 1089
+}
