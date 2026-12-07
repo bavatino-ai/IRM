@@ -1,0 +1,7 @@
+{
+ "text": "```json\n{\n    \"question\": \"Which tracked skills in the Education domain have the fewest employees?\",\n    \"noncommittal\": 0\n}\n```",
+ "latency_s": 53.692,
+ "input_tokens": 398,
+ "output_tokens": 372,
+ "thinking_tokens": 337
+}

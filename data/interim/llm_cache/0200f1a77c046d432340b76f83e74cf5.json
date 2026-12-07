@@ -1,0 +1,7 @@
+{
+ "text": "```json\n{\n    \"statements\": [\n        \"The list provides employees who worked on a Learning Management System project using NestJS.\",\n        \"Tran Minh Hoang (employee ID 20924) worked on the Learning Management System project using NestJS [20924-project-0-0].\",\n        \"Ly Thu Giang (employee ID 20515) worked on the Learning Management System project using NestJS [20515-project-3-0].\",\n        \"Luong Hoang Tin (employee ID 20412) worked on the Learning Management System project using NestJS [20412-project-5-0].\",\n        \"Vuong Lan Bich (employee ID 20522) worked on the Learning Management System project using NestJS [20522-project-5-0].\",\n        \"Ho Dung Sen (employee ID 20775) worked on the Learning Management System project using NestJS [20775-project-5-0].\",\n        \"Duong Anh Sen (employee ID 20825) worked on the Learning Management System project using NestJS [20825-project-4-0].\"\n    ]\n}\n```",
+ "latency_s": 139.019,
+ "input_tokens": 607,
+ "output_tokens": 1670,
+ "thinking_tokens": 1392
+}

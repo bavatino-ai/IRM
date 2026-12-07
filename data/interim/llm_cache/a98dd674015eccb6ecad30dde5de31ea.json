@@ -1,0 +1,7 @@
+{
+ "text": "```json\n{\n    \"statements\": [\n        \"Vuong Tuyet Xuan (employee ID 20071) holds the Oracle Java SE 11 Developer certification obtained in 2025.\",\n        \"Luu Duy Tien (employee ID 20711) holds the Oracle Java SE 11 Developer certification obtained in 2010.\",\n        \"Pham Van Tuan (employee ID 20067) holds the Oracle Java SE 11 Developer certification obtained in 2024.\",\n        \"Ngo Duy Phong (employee ID 20424) holds the Oracle Java SE 11 Developer certification obtained in 2013.\",\n        \"Luong Hung Phong (employee ID 20940) holds the Oracle Java SE 11 Developer certification obtained in 2010.\",\n        \"Vuong Tam Hien (employee ID 20787) holds the Oracle Java SE 11 Developer certification obtained in 2018.\"\n    ]\n}\n```",
+ "latency_s": 79.661,
+ "input_tokens": 618,
+ "output_tokens": 1502,
+ "thinking_tokens": 1274
+}

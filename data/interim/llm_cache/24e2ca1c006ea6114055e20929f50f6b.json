@@ -1,0 +1,8 @@
+{
+ "groundedness": 1.0,
+ "answer_relevance": 1.0,
+ "context_relevance": 1.0,
+ "correctness": null,
+ "refused": false,
+ "reason": "The assistant correctly identified that none of the employees in the provided context hold the role of Business Analyst."
+}

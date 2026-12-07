@@ -1,0 +1,7 @@
+{
+ "text": "The following employees have experience working on an E-commerce Platform project:\n\n* 20077 – Nguyen Tam Khanh [20077-project-2-0]\n* 20494 – To Phong An [20494-project-3-0]\n* 20457 – Le Trang Vy [20457-project-4-0]\n* 20262 – Vo Thu Tram [20262-project-0-0]\n* 20364 – Lam Thu My [20364-project-0-0]\n* 20024 – Tran Thanh Tien [20024-project-5-0]\n* 20040 – Duong Huu Nam [20040-project-3-0]\n* 20626 – Ngo Anh Tri [20626-project-5-0]",
+ "latency_s": 15.465667099982966,
+ "input_tokens": 1534,
+ "output_tokens": 217,
+ "stop_reason": ""
+}

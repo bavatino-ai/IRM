@@ -1,0 +1,7 @@
+{
+ "text": "```json\n{\n    \"statements\": [\n        \"In the Education domain, the tracked skills with the fewest employees are C# and .NET.\",\n        \"C# is held by 13 out of 60 employees in the Education domain.\",\n        \".NET is held by 13 out of 60 employees in the Education domain.\"\n    ]\n}\n```",
+ "latency_s": 290.028,
+ "input_tokens": 410,
+ "output_tokens": 1597,
+ "thinking_tokens": 1515
+}

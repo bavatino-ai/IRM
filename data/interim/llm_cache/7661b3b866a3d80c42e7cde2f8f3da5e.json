@@ -1,0 +1,7 @@
+{
+ "text": "```json\n{\n    \"statements\": [\n        {\n            \"statement\": \"Mai Phong Cuong is a Junior Data Analyst with ID 20645.\",\n            \"reason\": \"The context explicitly lists '20645 – Mai Phong Cuong (Junior Data Analyst, Finance)' and further confirms in the profile section that Employee 20645 Mai Phong Cuong is a Junior Data Analyst.\",\n            \"verdict\": 1\n        },\n        {\n            \"statement\": \"Mai Phong Cuong has experience in the Finance domain.\",\n            \"reason\": \"The context explicitly states that Mai Phong Cuong's business domain experience is Finance.\",\n            \"verdict\": 1\n        },\n        {\n            \"statement\": \"Luu My Giang is a Junior Data Analyst with ID 20802.\",\n            \"reason\": \"The context explicitly lists '20802 – Luu My Giang (Junior Data Analyst, Finance)' and further confirms in the profile section that Employee 20802 Luu My Giang is a Junior Data Analyst.\",\n            \"verdict\": 1\n        },\n        {\n            \"statement\": \"Luu My Giang has experience in the Finance domain.\",\n            \"reason\": \"The context explicitly states that Luu My Giang's business domain experience is Finance.\",\n            \"verdict\": 1\n        }\n    ]\n}\n```",
+ "latency_s": 82.666,
+ "input_tokens": 1294,
+ "output_tokens": 1080,
+ "thinking_tokens": 773
+}

@@ -1,0 +1,7 @@
+{
+ "text": "The following employees hold a PhD in Electrical Engineering:\n\n* 20121 – Luong Tram Minh [20121-education-0-0]\n* 20366 – Cao Tuan Thanh [20366-education-0-0]\n* 20713 – Cao Tam Tram [20713-education-0-0]\n* 20078 – Ly Giang My [20078-education-0-0]",
+ "latency_s": 5.034540499967989,
+ "input_tokens": 889,
+ "output_tokens": 112,
+ "stop_reason": ""
+}

@@ -1,0 +1,7 @@
+{
+ "text": "```json\n{\n    \"statements\": [\n        \"Six employees have delivered software for healthcare management.\",\n        \"The software for healthcare management includes electronic medical records and patient registration.\",\n        \"Tong Bao Tuan (employee 20549) served as Tech Lead on the Healthcare System project managing patient registration and electronic medical records [20549-project-8-0].\",\n        \"Duong Huu Nam (employee 20040) served as Team Lead on the Healthcare System project managing patient registration and electronic medical records [20040-project-2-0].\",\n        \"Ly My Khanh (employee 20006) served as Team Lead on the Healthcare System project managing patient registration and electronic medical records [20006-project-0-0].\",\n        \"Luong Giang Uyen (employee 20319) served as Team Lead on the Healthcare System project managing patient registration and electronic medical records [20319-project-2-0].\",\n        \"Ho Tuyet Thuy (employee 20166) served as Team Lead on the Healthcare System project managing patient registration and electronic medical records [20166-project-6-0].\",\n        \"Do Diem Kim (employee 20514) served as Tech Lead on the Healthcare System project managing patient registration and electronic medical records [20514-project-6-0].\"\n    ]\n}\n```",
+ "latency_s": 100.013,
+ "input_tokens": 646,
+ "output_tokens": 1892,
+ "thinking_tokens": 1572
+}

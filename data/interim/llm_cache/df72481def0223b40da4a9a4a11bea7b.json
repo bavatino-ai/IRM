@@ -1,0 +1,7 @@
+{
+ "text": "The following 6 employees hold a PhD in Electrical Engineering:\n\n- 20517 – Truong Lien Uyen: 2008 – 2012: PhD in Electrical Engineering in HCM University of Technology [20517-education-0-0]\n- 20366 – Cao Tuan Thanh: 2000 – 2004: PhD in Electrical Engineering in Ton Duc Thang University [20366-education-0-0]\n- 20034 – Mai Huu Khoa: 2011 – 2015: PhD in Electrical Engineering in Ho Chi Minh City University of Information Technology [20034-education-0-0]\n- 20078 – Ly Giang My: 2014 – 2018: PhD in Electrical Engineering in Vietnam National University HCMC [20078-education-0-0]\n- 20121 – Luong Tram Minh: 2016 – 2020: PhD in Electrical Engineering in FPT University [20121-education-0-0]\n- 20573 – Ha Giang Sen: 2014 – 2018: PhD in Electrical Engineering in Vietnam National University HCMC [20573-education-0-0]",
+ "latency_s": 12.692,
+ "input_tokens": 1188,
+ "output_tokens": 1520,
+ "thinking_tokens": 1214
+}

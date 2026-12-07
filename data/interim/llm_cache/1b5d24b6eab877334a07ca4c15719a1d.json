@@ -1,0 +1,7 @@
+{
+ "text": "There are 49 employees with at least 3 years of C# experience in the system of record [sql:skill_threshold].\n\n- 20232 – Pham Hong Bich: 9 yrs C# [sql:skill_threshold]\n- 20911 – Doan Diem Vy: 9 yrs C# [sql:skill_threshold]\n- 20724 – Doan Minh Hung: 8.5 yrs C# [sql:skill_threshold]\n- 20904 – Lam Giang Vy: 8.5 yrs C# [sql:skill_threshold]\n- 20907 – Luu Thi Yen: 8.5 yrs C# [sql:skill_threshold]\n- 20087 – Luu Thuy Truc: 8 yrs C# [sql:skill_threshold]\n- 20517 – Truong Lien Uyen: 8 yrs C# [sql:skill_threshold]\n- 20571 – Vu Duy Tai: 7 yrs C# [sql:skill_threshold]\n- 20589 – Ngo Lien Ngan: 7 yrs C# [sql:skill_threshold]\n- 20011 – Ly Thanh Hai: 6.5 yrs C# [sql:skill_threshold]\n- 20262 – Vo Thu Tram: 6.5 yrs C# [sql:skill_threshold]\n- 20815 – Nguyen Minh Thang: 6.5 yrs C# [sql:skill_threshold]\n- 20836 – Doan Bich Tien: 6.5 yrs C# [sql:skill_threshold]\n- 20948 – Dinh Dung Trang: 6.5 yrs C# [sql:skill_threshold]\n- 20089 – Ly Yen Dung: 6 yrs C# [sql:skill_threshold]",
+ "latency_s": 14.898,
+ "input_tokens": 2232,
+ "output_tokens": 2106,
+ "thinking_tokens": 1675
+}

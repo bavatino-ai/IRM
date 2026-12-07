@@ -1,0 +1,8 @@
+{
+ "groundedness": 1.0,
+ "answer_relevance": 1.0,
+ "context_relevance": 1.0,
+ "correctness": 1.0,
+ "refused": false,
+ "reason": "The answer accurately identifies Cao Van Anh's current position and project based on the provided context and matches the reference answer."
+}

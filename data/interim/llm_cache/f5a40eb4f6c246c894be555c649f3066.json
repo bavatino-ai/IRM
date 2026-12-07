@@ -1,0 +1,7 @@
+{
+ "text": "```json\n{\n  \"groundedness\": 1.0,\n  \"answer_relevance\": 1.0,\n  \"context_relevance\": 1.0,\n  \"correctness\": null,\n  \"refused\": false,\n  \"reason\": \"The answer accurately identifies all employees in the context who worked on the E-commerce Platform, which is explicitly described as a multi-vendor online marketplace.\"\n}\n```",
+ "latency_s": 89.605,
+ "input_tokens": 1531,
+ "output_tokens": 451,
+ "thinking_tokens": 353
+}

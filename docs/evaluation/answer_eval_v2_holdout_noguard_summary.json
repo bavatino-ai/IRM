@@ -1,0 +1,21 @@
+{
+  "queries": 17,
+  "stopped": "answer model stopped after 17 of 20 queries: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Q",
+  "answered": 17,
+  "code_precision": null,
+  "code_recall": null,
+  "context_hit_rate": null,
+  "mean_answer_latency_s": 6.204,
+  "answer_tokens_in_out": [
+    32093,
+    16386
+  ],
+  "total_answer_cost_usd": null,
+  "judged": 15,
+  "groundedness": 1.0,
+  "answer_relevance": 1.0,
+  "context_relevance": 1.0,
+  "correctness_with_reference": null,
+  "guardrail_refusal_rate": 0.917,
+  "false_refusal_rate": 0.0
+}

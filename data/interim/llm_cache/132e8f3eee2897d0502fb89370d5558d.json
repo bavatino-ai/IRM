@@ -1,0 +1,7 @@
+{
+ "text": "```json\n{\n  \"groundedness\": 1.0,\n  \"answer_relevance\": 1.0,\n  \"context_relevance\": 1.0,\n  \"correctness\": null,\n  \"refused\": false,\n  \"reason\": \"The answer accurately lists all employees mentioned in the context who hold the Oracle Java SE 11 Developer certification.\"\n}\n```",
+ "latency_s": 96.229,
+ "input_tokens": 1139,
+ "output_tokens": 608,
+ "thinking_tokens": 518
+}

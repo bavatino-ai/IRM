@@ -1,0 +1,7 @@
+{
+ "text": "```json\n{\n    \"question\": \"Which employees have experience working on an E-commerce Platform project?\",\n    \"noncommittal\": 0\n}\n```",
+ "latency_s": 97.893,
+ "input_tokens": 581,
+ "output_tokens": 336,
+ "thinking_tokens": 300
+}

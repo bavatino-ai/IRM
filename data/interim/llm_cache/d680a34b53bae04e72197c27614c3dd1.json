@@ -1,0 +1,7 @@
+{
+ "text": "```json\n{\n    \"statements\": [\n        \"There are 49 employees with at least 3 years of C# experience in the system of record.\",\n        \"Employee 20232, Pham Hong Bich, has 9 years of C# experience.\",\n        \"Employee 20911, Doan Diem Vy, has 9 years of C# experience.\",\n        \"Employee 20724, Doan Minh Hung, has 8.5 years of C# experience.\",\n        \"Employee 20904, Lam Giang Vy, has 8.5 years of C# experience.\",\n        \"Employee 20907, Luu Thi Yen, has 8.5 years of C# experience.\",\n        \"Employee 20087, Luu Thuy Truc, has 8 years of C# experience.\",\n        \"Employee 20517, Truong Lien Uyen, has 8 years of C# experience.\",\n        \"Employee 20571, Vu Duy Tai, has 7 years of C# experience.\",\n        \"Employee 20589, Ngo Lien Ngan, has 7 years of C# experience.\",\n        \"Employee 20011, Ly Thanh Hai, has 6.5 years of C# experience.\",\n        \"Employee 20262, Vo Thu Tram, has 6.5 years of C# experience.\",\n        \"Employee 20815, Nguyen Minh Thang, has 6.5 years of C# experience.\",\n        \"Employee 20836, Doan Bich Tien, has 6.5 years of C# experience.\",\n        \"Employee 20948, Dinh Dung Trang, has 6.5 years of C# experience.\",\n        \"Employee 20089, Ly Yen Dung, has 6 years of C# experience.\"\n    ]\n}\n```",
+ "latency_s": 130.519,
+ "input_tokens": 796,
+ "output_tokens": 2528,
+ "thinking_tokens": 2098
+}

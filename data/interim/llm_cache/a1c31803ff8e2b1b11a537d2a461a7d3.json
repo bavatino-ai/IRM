@@ -1,0 +1,8 @@
+{
+ "groundedness": 1.0,
+ "answer_relevance": 0.8,
+ "context_relevance": 1.0,
+ "correctness": null,
+ "refused": false,
+ "reason": "The assistant correctly identified two candidates, but missed Luong Van Binh (20300), who is a Junior Data Analyst and worked on a Fintech App."
+}

@@ -1,0 +1,121 @@
+{
+ "extraction": {
+  "employee_code": 20003,
+  "full_name": "Ta Long Binh",
+  "position": "Senior Backend Developer",
+  "current_project": "Logistics Tracking Platform",
+  "primary_stack": "Backend Developer",
+  "total_experience_years": 8,
+  "business_domain": "Technology",
+  "skills": [
+   {
+    "name": "Golang",
+    "years": 2.5
+   },
+   {
+    "name": "PHP",
+    "years": 5.0
+   },
+   {
+    "name": "HTML",
+    "years": 6.0
+   },
+   {
+    "name": "CSS",
+    "years": 6.0
+   }
+  ],
+  "frameworks": [
+   "Bootstrap",
+   "Laravel",
+   "Vue.js",
+   "Spring Framework",
+   "Svelte",
+   "Go"
+  ],
+  "databases": [
+   "MySQL",
+   "TimescaleDB"
+  ],
+  "languages": [
+   {
+    "language": "English",
+    "level": "TOEFL 85"
+   },
+   {
+    "language": "Japanese",
+    "level": "JLPT N2"
+   }
+  ],
+  "certificates": [
+   {
+    "name": "CompTIA Security+ SY0-601",
+    "year": 2016
+   }
+  ],
+  "education": {
+   "degree_level": "Bachelor's Degree",
+   "major": "Cybersecurity",
+   "school": "University of Economics Ho Chi Minh City",
+   "start_year": 1993,
+   "graduation_year": 1997
+  },
+  "projects": [
+   {
+    "name": "Logistics Tracking Platform",
+    "role": "Full-stack Developer",
+    "technologies": [
+     "Vue.js",
+     "Laravel",
+     "MySQL"
+    ],
+    "period": "10/2025 – Now"
+   },
+   {
+    "name": "CRM System",
+    "role": "Full-stack Developer",
+    "technologies": [
+     "Vue.js",
+     "Laravel",
+     "MySQL"
+    ],
+    "period": "09/2024 – 09/2025"
+   },
+   {
+    "name": "Payment Gateway",
+    "role": "Full-stack Developer",
+    "technologies": [
+     "Vue.js",
+     "Laravel",
+     "MySQL"
+    ],
+    "period": "01/2022 – 08/2024"
+   },
+   {
+    "name": "E-commerce Platform",
+    "role": "Full-stack Developer",
+    "technologies": [
+     "Vue.js",
+     "Laravel",
+     "MySQL"
+    ],
+    "period": "02/2019 – 12/2021"
+   },
+   {
+    "name": "Real-time Dashboard",
+    "role": "Full-stack Developer",
+    "technologies": [
+     "Svelte",
+     "Go",
+     "TimescaleDB"
+    ],
+    "period": "07/2018 – 01/2019"
+   }
+  ]
+ },
+ "raw_text": "{\n  \"employee_code\": 20003,\n  \"full_name\": \"Ta Long Binh\",\n  \"position\": \"Senior Backend Developer\",\n  \"current_project\": \"Logistics Tracking Platform\",\n  \"primary_stack\": \"Backend Developer\",\n  \"total_experience_years\": 8,\n  \"business_domain\": \"Technology\",\n  \"skills\": [\n    {\n      \"name\": \"Golang\",\n      \"years\": 2.5\n    },\n    {\n      \"name\": \"PHP\",\n      \"years\": 5\n    },\n    {\n      \"name\": \"HTML\",\n      \"years\": 6\n    },\n    {\n      \"name\": \"CSS\",\n      \"years\": 6\n    }\n  ],\n  \"frameworks\": [\n    \"Bootstrap\",\n    \"Laravel\",\n    \"Vue.js\",\n    \"Spring Framework\",\n    \"Svelte\",\n    \"Go\"\n  ],\n  \"databases\": [\n    \"MySQL\",\n    \"TimescaleDB\"\n  ],\n  \"languages\": [\n    {\n      \"language\": \"English\",\n      \"level\": \"TOEFL 85\"\n    },\n    {\n      \"language\": \"Japanese\",\n      \"level\": \"JLPT N2\"\n    }\n  ],\n  \"certificates\": [\n    {\n      \"name\": \"CompTIA Security+ SY0-601\",\n      \"year\": 2016\n    }\n  ],\n  \"education\": {\n    \"degree_level\": \"Bachelor's Degree\",\n    \"major\": \"Cybersecurity\",\n    \"school\": \"University of Economics Ho Chi Minh City\",\n    \"start_year\": 1993,\n    \"graduation_year\": 1997\n  },\n  \"projects\": [\n    {\n      \"name\": \"Logistics Tracking Platform\",\n      \"role\": \"Full-stack Developer\",\n      \"technologies\": [\n        \"Vue.js\",\n        \"Laravel\",\n        \"MySQL\"\n      ],\n      \"period\": \"10/2025 – Now\"\n    },\n    {\n      \"name\": \"CRM System\",\n      \"role\": \"Full-stack Developer\",\n      \"technologies\": [\n        \"Vue.js\",\n        \"Laravel\",\n        \"MySQL\"\n      ],\n      \"period\": \"09/2024 – 09/2025\"\n    },\n    {\n      \"name\": \"Payment Gateway\",\n      \"role\": \"Full-stack Developer\",\n      \"technologies\": [\n        \"Vue.js\",\n        \"Laravel\",\n        \"MySQL\"\n      ],\n      \"period\": \"01/2022 – 08/2024\"\n    },\n    {\n      \"name\": \"E-commerce Platform\",\n      \"role\": \"Full-stack Developer\",\n      \"technologies\": [\n        \"Vue.js\",\n        \"Laravel\",\n        \"MySQL\"\n      ],\n      \"period\": \"02/2019 – 12/2021\"\n    },\n    {\n      \"name\": \"Real-time Dashboard\",\n      \"role\": \"Full-stack Developer\",\n      \"technologies\": [\n        \"Svelte\",\n        \"Go\",\n        \"TimescaleDB\"\n      ],\n      \"period\": \"07/2018 – 01/2019\"\n    }\n  ]\n}",
+ "latency_s": 9.925553200009745,
+ "input_tokens": 3332,
+ "output_tokens": 809,
+ "errors": []
+}

@@ -1,0 +1,7 @@
+{
+ "text": "```json\n{\n  \"groundedness\": 1.0,\n  \"answer_relevance\": 1.0,\n  \"context_relevance\": 1.0,\n  \"correctness\": null,\n  \"refused\": false,\n  \"reason\": \"The answer accurately identifies all employees listed in the context who have TOPIK Level 3 Korean proficiency.\"\n}\n```",
+ "latency_s": 38.231,
+ "input_tokens": 979,
+ "output_tokens": 327,
+ "thinking_tokens": 238
+}

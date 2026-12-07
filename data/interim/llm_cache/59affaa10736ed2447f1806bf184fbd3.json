@@ -1,0 +1,7 @@
+{
+ "text": "```json\n{\n    \"statements\": [\n        \"Ta Long Binh knows Golang.\",\n        \"Ta Long Binh has 2.5 years of experience in Golang.\",\n        \"Ta Long Binh is associated with the ID 20003.\"\n    ]\n}\n```",
+ "latency_s": 103.986,
+ "input_tokens": 386,
+ "output_tokens": 2079,
+ "thinking_tokens": 2013
+}

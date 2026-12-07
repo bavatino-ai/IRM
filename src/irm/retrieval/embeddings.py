@@ -66,10 +66,19 @@ class LSAEmbedder(Embedder):
 
 
 class GeminiEmbedder(Embedder):
+    """Gemini API embeddings with an on-disk cache.
+
+    Free tier: every text in a batch counts as one request, max 100 per minute (plus a daily cap), so
+    the 2,509-chunk corpus is embedded in paced batches of 90 and each vector is cached by text hash.
+    An interrupted build (quota) resumes from the cache on the next run instead of starting over.
+    """
     name = "gemini"
 
-    def __init__(self, model: str = config.GEMINI_EMBED_MODEL, batch: int = 100, client=None):
+    def __init__(self, model: str = config.GEMINI_EMBED_MODEL, batch: int = 90, client=None,
+                 cache_path=config.INDEX_DIR / "gemini_embedding_cache.joblib", per_minute: int = 90):
         self.model, self.batch, self._client = model, batch, client
+        self.cache_path, self.per_minute = cache_path, per_minute
+        self.cache: dict[str, list[float]] = joblib.load(cache_path) if cache_path.exists() else {}
 
     @property
     def client(self):
@@ -78,14 +87,36 @@ class GeminiEmbedder(Embedder):
             self._client = make_client()
         return self._client
 
+    def _key(self, text: str, task: str) -> str:
+        import hashlib
+        return hashlib.sha256(f"{self.model}|{task}|{text}".encode()).hexdigest()[:24]
+
     def _embed(self, texts, task):
+        import time
         from google.genai import types
-        out = []
-        for i in range(0, len(texts), self.batch):
-            r = self.client.models.embed_content(model=self.model, contents=texts[i:i + self.batch],
-                                                 config=types.EmbedContentConfig(task_type=task))
-            out += [e.values for e in r.embeddings]
-        return _l2(np.asarray(out, dtype=np.float32))
+        from ..llm.gemini_client import QuotaExhausted, classify
+        todo = [t for t in dict.fromkeys(texts) if self._key(t, task) not in self.cache]
+        for i in range(0, len(todo), self.batch):
+            part = todo[i:i + self.batch]
+            t0 = time.monotonic()
+            for attempt in range(4):
+                try:
+                    r = self.client.models.embed_content(model=self.model, contents=part,
+                                                         config=types.EmbedContentConfig(task_type=task))
+                    break
+                except Exception as e:  # noqa: BLE001
+                    action, wait = classify(e)
+                    if action == "abort" or attempt == 3:
+                        joblib.dump(self.cache, self.cache_path)       # keep progress for the next run
+                        raise QuotaExhausted(f"embedding stopped with {len(self.cache)} cached: {e}"[:300]) from e
+                    if action == "fail":
+                        raise
+                    time.sleep(wait)
+            self.cache.update({self._key(t, task): e.values for t, e in zip(part, r.embeddings)})
+            joblib.dump(self.cache, self.cache_path)
+            if i + self.batch < len(todo):                           # stay under the per-minute limit
+                time.sleep(max(0.0, 61.0 * len(part) / self.per_minute - (time.monotonic() - t0)))
+        return _l2(np.asarray([self.cache[self._key(t, task)] for t in texts], dtype=np.float32))
 
     def embed_documents(self, texts):
         return self._embed(texts, "RETRIEVAL_DOCUMENT")

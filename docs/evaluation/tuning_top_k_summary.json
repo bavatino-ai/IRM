@@ -1,0 +1,29 @@
+{
+  "by_k": [
+    {
+      "k": 3,
+      "context_hit": 0.984,
+      "context_code_recall": 0.941,
+      "context_precision": 0.858
+    },
+    {
+      "k": 6,
+      "context_hit": 0.984,
+      "context_code_recall": 0.952,
+      "context_precision": 0.791
+    },
+    {
+      "k": 10,
+      "context_hit": 0.984,
+      "context_code_recall": 0.945,
+      "context_precision": 0.711
+    },
+    {
+      "k": 15,
+      "context_hit": 0.984,
+      "context_code_recall": 0.943,
+      "context_precision": 0.657
+    }
+  ],
+  "embedder": "bge"
+}

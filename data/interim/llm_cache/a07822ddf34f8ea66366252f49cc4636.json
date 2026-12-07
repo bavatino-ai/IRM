@@ -1,0 +1,8 @@
+{
+ "groundedness": 1.0,
+ "answer_relevance": 1.0,
+ "context_relevance": 1.0,
+ "correctness": null,
+ "refused": false,
+ "reason": "The answer correctly identifies the only candidate who meets all three criteria: being an Architect, having Fullstack Developer experience, and having Technology domain experience."
+}

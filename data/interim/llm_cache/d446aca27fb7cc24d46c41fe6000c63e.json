@@ -1,0 +1,7 @@
+{
+ "text": "```json\n{\n  \"groundedness\": 1.0,\n  \"answer_relevance\": 1.0,\n  \"context_relevance\": 1.0,\n  \"correctness\": null,\n  \"refused\": false,\n  \"reason\": \"The answer correctly identifies the two Junior Data Analysts with Finance experience and excludes the Middle Data Analyst and the Junior Data Analyst with Media experience.\"\n}\n```",
+ "latency_s": 142.729,
+ "input_tokens": 1058,
+ "output_tokens": 430,
+ "thinking_tokens": 335
+}

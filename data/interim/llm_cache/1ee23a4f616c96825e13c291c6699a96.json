@@ -1,0 +1,8 @@
+{
+ "groundedness": 1.0,
+ "answer_relevance": 0.3,
+ "context_relevance": 1.0,
+ "correctness": null,
+ "refused": false,
+ "reason": "The answer is fully grounded in the context, but it is incomplete as it only lists 15 of the 49 employees identified in the provided context."
+}

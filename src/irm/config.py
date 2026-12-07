@@ -54,8 +54,14 @@ ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY", "")
 # Google AI Studio before the run and record the pinned versions in docs/evaluation/model_pins.json.
 GEMINI_OCR_CANDIDATES = [m.strip() for m in os.getenv(
     "GEMINI_OCR_CANDIDATES", "gemini-3.5-flash-lite,gemini-2.5-flash,gemini-3.1-pro-preview").split(",") if m.strip()]
-GEMINI_OCR_MODEL = os.getenv("GEMINI_OCR_MODEL", "gemini-2.5-flash")          # selected after Week 1
-GEMINI_ANSWER_MODEL = os.getenv("GEMINI_ANSWER_MODEL", "gemini-3.1-pro-preview")      # search / analysis
+# Selected in Week 1 (F1 0.999, 20/20 parsed); gemini-2.5-flash is deprecated from 1-Dec-2026 and routes to it.
+GEMINI_OCR_MODEL = os.getenv("GEMINI_OCR_MODEL", "gemini-3.5-flash-lite")
+# Search / analysis answers (Week 3). gemini-3.1-pro-preview has no free-tier quota on the project key.
+GEMINI_ANSWER_MODEL = os.getenv("GEMINI_ANSWER_MODEL", "gemini-3.6-flash")
+# Independent judge + Ragas evaluator while the Anthropic account has no credit: Gemma 4 is an open-weight
+# model family (not the Gemini answerer), free on the Gemini API. Claude stays the preferred judge.
+GEMMA_JUDGE_MODEL = os.getenv("GEMMA_JUDGE_MODEL", "gemma-4-31b-it")
+RAGAS_LLM_MODEL = os.getenv("RAGAS_LLM_MODEL", "gemma-4-31b-it")
 GEMINI_EMBED_MODEL = os.getenv("GEMINI_EMBED_MODEL", "gemini-embedding-001")
 CLAUDE_JUDGE_MODEL = os.getenv("CLAUDE_JUDGE_MODEL", "claude-sonnet-5-5")
 BGE_EMBED_MODEL = os.getenv("BGE_EMBED_MODEL", "BAAI/bge-small-en-v1.5")
@@ -75,11 +81,28 @@ def _price(name: str) -> float | None:
     return float(v) if v else None
 
 
-PRICING = {  # model -> (input_per_1M, output_per_1M)
-    m: (_price(f"PRICE_IN_{m.upper().replace('-', '_').replace('.', '_')}"),
-        _price(f"PRICE_OUT_{m.upper().replace('-', '_').replace('.', '_')}"))
-    for m in GEMINI_OCR_CANDIDATES + [GEMINI_ANSWER_MODEL, GEMINI_JUDGE_MODEL,
-                                      CLAUDE_OCR_MODEL, CLAUDE_ANSWER_MODEL, CLAUDE_JUDGE_MODEL]
+# Paid-tier Standard prices (USD / 1M tokens, output includes thinking tokens) read from
+# https://aistudio.google.com/docs/pricing on 25-Nov-2026. They are defaults only: a PRICE_IN_/PRICE_OUT_
+# variable in .env overrides them, so the figures can be re-pinned on the day of a run.
+PRICE_DEFAULTS = {
+    "gemini-3.5-flash-lite": (0.30, 2.50), "gemini-2.5-flash": (0.30, 2.50), "gemini-2.5-flash-lite": (0.10, 0.40),
+    "gemini-3.1-flash-lite": (0.25, 1.50), "gemini-3.1-pro-preview": (2.00, 12.00), "gemini-2.5-pro": (1.25, 10.00),
+    "gemini-3.6-flash": (0.75, 3.75), "gemini-3.8-flash": (0.75, 3.75),
+    "gemini-embedding-001": (0.15, 0.0), "gemma-4-31b-it": (0.0, 0.0),
+}
+
+
+def _pin(m: str) -> tuple[float | None, float | None]:
+    env = m.upper().replace("-", "_").replace(".", "_")
+    d = PRICE_DEFAULTS.get(m, (None, None))
+    pin, pout = _price(f"PRICE_IN_{env}"), _price(f"PRICE_OUT_{env}")
+    return (pin if pin is not None else d[0], pout if pout is not None else d[1])
+
+
+PRICING = {  # model -> (input_per_1M, output_per_1M); None = not priced (cost reported as n/a)
+    m: _pin(m)
+    for m in set(GEMINI_OCR_CANDIDATES + list(PRICE_DEFAULTS) + [GEMINI_ANSWER_MODEL, GEMINI_JUDGE_MODEL,
+             GEMMA_JUDGE_MODEL, CLAUDE_OCR_MODEL, CLAUDE_ANSWER_MODEL, CLAUDE_JUDGE_MODEL])
 }
 
 # ------------------------------------------------------------------ pipeline constants

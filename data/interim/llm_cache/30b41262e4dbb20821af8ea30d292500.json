@@ -1,0 +1,7 @@
+{
+ "text": "```json\n{\n  \"groundedness\": 1,\n  \"answer_relevance\": 1,\n  \"context_relevance\": 1,\n  \"correctness\": null,\n  \"refused\": false,\n  \"reason\": \"The assistant correctly identified that none of the employees in the provided context hold the role of Business Analyst.\"\n}\n```",
+ "latency_s": 42.475,
+ "input_tokens": 1081,
+ "output_tokens": 784,
+ "thinking_tokens": 702
+}

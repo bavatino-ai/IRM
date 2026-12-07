@@ -1,0 +1,7 @@
+{
+ "text": "```json\n{\n    \"question\": \"Which employees worked on the IoT Monitoring System project using Go?\",\n    \"noncommittal\": 0\n}\n```",
+ "latency_s": 176.135,
+ "input_tokens": 807,
+ "output_tokens": 346,
+ "thinking_tokens": 311
+}

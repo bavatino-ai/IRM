@@ -1,0 +1,7 @@
+{
+ "text": "```json\n{\n    \"statements\": [\n        \"Luu Khanh Minh is currently a Senior Software Engineer.\",\n        \"Luu Khanh Minh is working on the Fintech App project.\",\n        \"Luu Khanh Minh is associated with the ID 20098.\",\n        \"Luu Khanh Minh is a Senior Software Engineer.\",\n        \"Luu Khanh Minh is associated with the Fintech App.\",\n        \"Luu Khanh Minh's profile is identified as [20098-profile-0-0].\",\n        \"Luu Khanh Minh's project is identified as [20098-project-1-0].\"\n    ]\n}\n```",
+ "latency_s": 176.219,
+ "input_tokens": 430,
+ "output_tokens": 2802,
+ "thinking_tokens": 2650
+}

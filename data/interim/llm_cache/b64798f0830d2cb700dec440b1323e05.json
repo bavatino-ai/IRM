@@ -1,0 +1,8 @@
+{
+ "groundedness": 1.0,
+ "answer_relevance": 1.0,
+ "context_relevance": 1.0,
+ "correctness": null,
+ "refused": false,
+ "reason": "The answer is fully supported by the context, correctly identifying the total number of employees and listing a subset of them as requested."
+}

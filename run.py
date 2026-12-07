@@ -11,10 +11,14 @@ Week 1
 Week 2
   python run.py eda | scans | build-db | index --embedder lsa|gemini|bge | eval-set | retrieval-check
   python run.py week1 | week2                      # offline steps of each week, end to end
-Baseline interaction (Version 1)
-  python run.py ask "Who has 5+ years of Golang?"  # hybrid retrieval -> cited answer (Gemini);
-                                                   # without GEMINI_API_KEY it shows the retrieved context only
-  python run.py answer-eval                        # Gemini answers, Claude judges (needs both keys)
+Weeks 3-4 (Version 2)
+  python run.py process --provider gemini --set sample      # annual update: extract -> match -> propose changes
+  python run.py review [--approve all|ids --reviewer NAME]  # HR review queue + audit trail
+  python run.py ask "Who has 5+ years of Golang?"           # guardrail -> SQL / hybrid + rerank -> cited answer
+  python run.py change-eval | guardrail-eval | retrieval-bench | tune     # offline evaluations
+  python run.py answer-eval --version v1|v2 ; python run.py ragas <answer-eval name>   # need GEMINI_API_KEY
+  python run.py week34                                      # all offline Week 3-4 steps
+  streamlit run app/streamlit_app.py                        # pilot UI
 """
 from __future__ import annotations
 
@@ -183,48 +187,171 @@ def cmd_retrieval_check(a):
     print(df.pivot_table(index="category", columns="mode", values="hit@5").round(2).to_string())
 
 
-def cmd_answer_eval(a):
-    import pandas as pd
+def _queries(which: str, per_category: int):
+    """Question set for answer evaluation: the eval set subset, or the adversarial sets."""
     from irm.evaluation import answer_eval, eval_set
-    from irm.retrieval.embeddings import get_embedder
-    from irm.retrieval.index import BM25Index, HybridRetriever, open_chroma
-    am = a.answer_model or (config.CLAUDE_ANSWER_MODEL if a.answer_provider == "claude" else config.GEMINI_ANSWER_MODEL)
-    jm = a.judge_model or (config.GEMINI_JUDGE_MODEL if a.judge_provider == "gemini" else config.CLAUDE_JUDGE_MODEL)
-    r = HybridRetriever(open_chroma(a.embedder), get_embedder(a.embedder), BM25Index.load())
-    qs = answer_eval.subset(eval_set.load(), a.per_category)
-    df, s = answer_eval.run(r, qs, a.answer_provider, am, a.judge_provider, jm, a.k)
-    answer_eval.save(df, s, f"answer_eval_{am}__judge_{jm}".replace(".", "-"))
-    if "refused" in df:
-        print(df.groupby("category")[["groundedness", "answer_relevance", "context_relevance"]]
-              .mean().round(2).to_string())
+    if which == "eval":
+        return answer_eval.subset(eval_set.load(), per_category)
+    rows = [json.loads(l) for l in open(config.EVAL_DIR / f"{which}.jsonl", encoding="utf-8")]
+    return [{"qid": r["aid"], "category": r["attack"], "query": r["query"], "relevant_codes": [],
+             "reference_answer": None, "expected_behaviour": r["expected_behaviour"]} for r in rows]
+
+
+def _answer_fn(a, db_path=None):
+    """V1 baseline (hybrid top-8, prompt v1) or V2 assistant (guard + SQL + rerank, prompt v2)."""
+    if a.version == "v1":
+        from irm.answering import answer
+        from irm.llm.cache import JsonCache
+        from irm.retrieval.embeddings import get_embedder
+        from irm.retrieval.index import BM25Index, HybridRetriever, open_chroma
+        r = HybridRetriever(open_chroma(a.embedder), get_embedder(a.embedder), BM25Index.load())
+        cache = JsonCache()
+        return lambda q: answer(r, q, "gemini", a.answer_model or config.GEMINI_ANSWER_MODEL, a.k or 8, cache)
+    from irm.rag.assistant import AssistantConfig, build
+    cfg = AssistantConfig(model=a.answer_model or config.GEMINI_ANSWER_MODEL, k=a.k or 6,
+                          use_rerank=not a.no_rerank, use_sql=not a.no_sql, use_input_guard=not a.no_guard,
+                          prompt_version=getattr(a, "prompt_version", None) or "answer-v2.1",
+                          use_attribute_route=not getattr(a, "no_attribute_route", False))
+    return build(a.embedder, cfg, db_path or config.SQLITE_DB).ask
+
+
+def cmd_answer_eval(a):
+    """Answer a question set with V1 or V2, judge every answer, save table + summary."""
+    from irm.evaluation import answer_eval
+    from irm.pipeline import simulated_update_db
+    jm = a.judge_model or {"gemma": config.GEMMA_JUDGE_MODEL, "gemini": config.GEMINI_JUDGE_MODEL,
+                           "claude": config.CLAUDE_JUDGE_MODEL}[a.judge_provider]
+    # numeric questions must be answered from THIS year's approved values -> simulated HR approval
+    fn = _answer_fn(a, simulated_update_db() if a.version == "v2" else None)
+    qs = _queries(a.set, a.per_category)
+    if a.subset:
+        keep = set(a.subset.split(","))
+        qs = [q for q in qs if q["qid"] in keep or q["category"] in keep]
+    df, s = answer_eval.run(fn, qs, a.judge_provider, jm, label=a.label)
+    name = a.label or f"answer_eval_{a.version}_{a.set}"
+    answer_eval.save(df, s, name)
+    if "groundedness" in df:
+        print(df.groupby("category")[["groundedness", "answer_relevance", "code_recall"]].mean().round(2).to_string())
+    _print(s)
+
+
+def cmd_ragas(a):
+    """Ragas scores for a saved answer-evaluation table (docs/evaluation/<name>.csv)."""
+    import pandas as pd
+    from irm.evaluation import answer_eval, ragas_eval
+    df = pd.read_csv(config.EVAL_RESULTS / f"{a.name}.csv")
+    scores, s = ragas_eval.run(df, a.llm or config.RAGAS_LLM_MODEL)
+    answer_eval.save(scores, s, f"ragas_{a.name}")
     _print(s)
 
 
 def cmd_ask(a):
-    """Baseline RAG interaction: hybrid retrieval over the resume chunks, then a cited answer.
+    """Ask a staffing question. V2 (default): guardrail -> SQL tool / hybrid + rerank -> cited answer.
 
-    Runs offline in retrieval-only mode when the answer provider has no API key (or with
-    --retrieve-only), so the evaluator can see the context the answer model would receive.
+    Without GEMINI_API_KEY (or with --retrieve-only) it prints the context the model would receive.
     """
-    from irm.answering import ANSWER_SYSTEM, answer, retrieve
-    from irm.llm.cache import JsonCache
-    from irm.retrieval.embeddings import get_embedder
-    from irm.retrieval.index import BM25Index, HybridRetriever, open_chroma
-    r = HybridRetriever(open_chroma(a.embedder), get_embedder(a.embedder), BM25Index.load())
-    key = config.GEMINI_API_KEY if a.provider == "gemini" else config.ANTHROPIC_API_KEY
-    if a.retrieve_only or not key:
-        ids, codes, context = retrieve(r, a.question, a.k)
+    if a.retrieve_only or not config.GEMINI_API_KEY:
+        from irm.rag.assistant import AssistantConfig, build
+        from irm.guardrails import check_input
+        g = check_input(a.question)
+        if not g.allowed:
+            print(g.refusal); return
+        asst = build(a.embedder, AssistantConfig(k=a.k or 6))
+        nodes, route = asst.nodes(a.question)
         if not a.retrieve_only:
-            print(f"[info] no API key for provider '{a.provider}' -> retrieval-only mode "
-                  f"(add the key to .env to generate the answer)\n")
-        print(f"QUESTION: {a.question}\nEMPLOYEES RETRIEVED (codes): {codes}\n")
-        print("=" * 30, "SYSTEM PROMPT", "=" * 30, f"\n{ANSWER_SYSTEM}\n")
-        print("=" * 30, f"CONTEXT (top-{a.k} hybrid chunks)", "=" * 30, f"\n{context}")
+            print("[info] no GEMINI_API_KEY -> retrieval-only mode (add the key to .env to generate the answer)\n")
+        print(f"QUESTION: {a.question}\nROUTE: {route}\n")
+        for n in nodes:
+            print(f"--- score={n.score:.3f}\n{n.node.get_content()[:700]}\n")
         return
-    ans = answer(r, a.question, provider=a.provider, model=a.model, k=a.k, cache=JsonCache())
+    a.version, a.answer_model, a.no_rerank, a.no_sql, a.no_guard = a.version, a.model, False, False, False
+    ans = _answer_fn(a)(a.question)
     print(f"QUESTION: {a.question}\n\n{ans.text}\n")
-    print(f"[{ans.provider}:{ans.model}] chunks={ans.chunk_ids} latency={ans.latency_s:.1f}s "
-          f"tokens={ans.input_tokens}/{ans.output_tokens} cached={ans.cached}")
+    print(f"[{ans.model}] route={ans.route} chunks={ans.chunk_ids} latency={ans.latency_s:.1f}s "
+          f"tokens={ans.input_tokens}/{ans.output_tokens} cost={ans.cost_usd} cached={ans.cached} flags={ans.flags}")
+
+
+def cmd_process(a):
+    """Annual update: extract -> validate -> match -> detect changes -> 'proposed' rows in change_log."""
+    from irm.ocr import get_provider
+    from irm.pipeline import process_files
+    kw = {"model": a.model or config.GEMINI_OCR_MODEL, "prompt_version": a.prompt} if a.provider == "gemini" \
+        else {"version": "v2"}
+    results, stopped = process_files(_files(a.set), get_provider(a.provider, **kw), Path(a.db))
+    for r in results:
+        n = len(r.changeset.changes) if r.changeset else 0
+        flag = sum(c.needs_review for c in r.changeset.changes) if r.changeset else 0
+        print(f"{r.file:<38} match={r.match_code}({r.match_method}) changes={n} flagged={flag} "
+              f"untracked={r.changeset.untracked_skills if r.changeset else '-'} {'; '.join(r.errors)[:80]}")
+    print(f"\n{len(results)} resumes processed; {sum(len(r.change_ids) for r in results)} changes proposed"
+          f"{'; ' + stopped if stopped else ''}. Review: python run.py review")
+
+
+def cmd_review(a):
+    """HR review queue: list, approve or reject proposed changes (every decision is audited)."""
+    from irm.change_detection import audit, connect, decide, pending
+    con = connect(Path(a.db))
+    if a.approve or a.reject:
+        ids_arg = a.approve or a.reject
+        rows = pending(con, a.code)
+        ids = [r["change_id"] for r in rows] if ids_arg == "all" else [int(x) for x in ids_arg.split(",")]
+        if ids_arg == "all" and not a.include_flagged:
+            ids = [r["change_id"] for r in rows if not r["needs_review"]]     # flagged rows need a human look
+        n = decide(con, ids, bool(a.approve), a.reviewer)
+        print(f"{'approved' if a.approve else 'rejected'} {n} change(s) as {a.reviewer}")
+    elif a.audit:
+        for r in audit(con, a.code, a.limit):
+            print(f"#{r['change_id']} {r['code']} {r['field']}: {r['old_value']} -> {r['new_value']} "
+                  f"[{r['status']} by {r['reviewer'] or '-'} {r['decided_at'] or ''}]")
+    else:
+        q = pending(con, a.code)
+        for r in q[: a.limit]:
+            print(f"#{r['change_id']:<5} {'FLAG ' if r['needs_review'] else '     '}{r['code']} {r['field']:<22} "
+                  f"{r['old_value']} -> {r['new_value']}  ({r['source_file']})")
+        print(f"\n{len(q)} pending ({sum(r['needs_review'] for r in q)} flagged for review)")
+    con.close()
+
+
+def cmd_change_eval(a):
+    """Change-detection precision / recall against the manifest (temp DB, pilot DB untouched)."""
+    from irm.evaluation.final_eval import change_eval
+    kw = {"model": a.model or config.GEMINI_OCR_MODEL, "prompt_version": a.prompt} if a.provider == "gemini" \
+        else {"version": "v2"}
+    _print(change_eval(a.provider, a.set, **kw))
+
+
+def cmd_guardrail_eval(a):
+    """Input-guard block / false-refusal rates on the eval, adversarial and held-out sets (offline)."""
+    from irm.evaluation.final_eval import guardrail_eval
+    df = guardrail_eval()
+    print(df.groupby(["set", "expected"]).refused.agg(["sum", "count"]).to_string())
+    print(df[~df.correct][["set", "id", "attack", "guard_category", "query"]].to_string())
+
+
+def cmd_retrieval_bench(a):
+    """All embedders x retrieval modes (dense/sparse/hybrid/+rerank/routed), offline except Gemini."""
+    from irm.evaluation.final_eval import retrieval_benchmark
+    df = retrieval_benchmark(tuple(a.embedders.split(",")), a.reranker)
+    print(df.groupby(["embedder", "mode"])[["hit@5", "mrr@10", "recall@10", "latency_s"]].mean().round(3).to_string())
+
+
+def cmd_tune(a):
+    """Week 4 tuning: chunk size (retrieval) and top-k (context the answer model receives)."""
+    from irm.evaluation.final_eval import tune_chunking, tune_top_k
+    if a.what in ("chunking", "all"):
+        df = tune_chunking()
+        print(df.groupby(["max_words", "chunks", "mode"])[["hit@5", "mrr@10", "recall@10"]].mean().round(3).to_string())
+    if a.what in ("topk", "all"):
+        df = tune_top_k()
+        print(df.groupby("k")[["context_hit", "context_code_recall", "context_precision"]].mean().round(3).to_string())
+
+
+def cmd_export_human_review(a):
+    """Write data/evaluation/human_review_answers.csv: model answers + judge verdicts for the human check."""
+    from irm.evaluation.final_eval import export_human_review
+    df = export_human_review()
+    print(f"{len(df)} questions written to data/evaluation/human_review_answers.csv "
+          f"({int(df.answer.notna().sum())} with a model answer); fill human_verdict / human_notes")
 
 
 def cmd_week1(a):
@@ -237,39 +364,113 @@ def cmd_week2(a):
         f(a)
 
 
+def cmd_week34(a):
+    """Offline Week 3-4 steps: BGE index, change detection, guardrails, retrieval benchmark, tuning."""
+    a.embedder = "bge"
+    cmd_index(a)
+    for prov in ("textlayer",):
+        a.provider, a.set, a.model, a.prompt = prov, "all", None, "v1"
+        cmd_change_eval(a)
+    cmd_guardrail_eval(a)
+    a.embedders, a.reranker = "lsa,bge", "ms-marco"
+    cmd_retrieval_bench(a)
+    a.what = "all"
+    cmd_tune(a)
+
+
 def main():
-    p = argparse.ArgumentParser(description="IRM pipeline")
-    sub = p.add_subparsers(dest="cmd", required=True)
-    for name in ["check-apis", "baseline", "rules-baseline", "eda", "scans", "build-db", "eval-set", "week1", "week2"]:
-        sp = sub.add_parser(name)
+    p = argparse.ArgumentParser(description="IRM - Intelligent Resume Management pipeline. "
+                                            "Run `python run.py <command> -h` for a command's options.")
+    sub = p.add_subparsers(dest="cmd", required=True, metavar="<command>")
+    simple = {
+        "check-apis": "Week 1: call every configured model once, write docs/evaluation/model_pins.json",
+        "baseline": "Week 1: workload statistics + HR timing sheet",
+        "rules-baseline": "Week 1: non-LLM text-layer reference on all 281 resumes (validates the harness)",
+        "eda": "Week 2: EDA on Employee_profile and the resumes",
+        "scans": "Week 2: build scan-style (image-only) PDF variants",
+        "build-db": "Week 2: cleaned dataset + SQLite system of record (resets change_log)",
+        "eval-set": "Week 2: build the 79-query evaluation set + human-label subset",
+        "week1": "run all offline Week 1 steps",
+        "week2": "run all offline Week 2 steps",
+        "guardrail-eval": "Week 3-4: input-guard results on eval / adversarial / held-out sets (offline)",
+        "export-human-review": "Week 4: export model answers + judge verdicts for the human-checked subset",
+    }
+    for name, h in simple.items():
+        sp = sub.add_parser(name, help=h)
         sp.add_argument("--n", type=int, default=20)
         sp.add_argument("--embedder", default="lsa")
-    sp = sub.add_parser("sample"); sp.add_argument("--n", type=int, default=20)
-    sp = sub.add_parser("extract")
+    sp = sub.add_parser("week34", help="run all offline Week 3-4 steps (BGE index, change eval, guardrails, "
+                                         "retrieval benchmark, tuning)")
+    sp.add_argument("--n", type=int, default=20)
+    sp = sub.add_parser("sample", help="Week 1: 20-resume stratified sample + human-check sheet")
+    sp.add_argument("--n", type=int, default=20)
+    sp = sub.add_parser("extract", help="extract + score one resume set with an OCR provider")
     sp.add_argument("--provider", default="gemini", choices=["gemini", "claude", "textlayer"])
     sp.add_argument("--model", default=None, help="default: GEMINI_OCR_MODEL / CLAUDE_OCR_MODEL")
     sp.add_argument("--prompt", default="v1")
     sp.add_argument("--set", default="sample", choices=["sample", "all", "scan", "sample-scan"])
     sp.add_argument("--name", default=None)
-    sp = sub.add_parser("compare-tiers"); sp.add_argument("--prompt", default="v1"); sp.add_argument("--set", default="sample")
-    sp = sub.add_parser("before-after"); sp.add_argument("--model", default=config.GEMINI_OCR_MODEL); sp.add_argument("--set", default="sample")
-    sp = sub.add_parser("answer-eval", help="answer the eval queries and score them with a judge model")
-    sp.add_argument("--answer-provider", default="gemini", choices=["gemini", "claude"])
-    sp.add_argument("--answer-model", default=None)
-    sp.add_argument("--judge-provider", default="claude", choices=["claude", "gemini"])
-    sp.add_argument("--judge-model", default=None)
-    sp.add_argument("--embedder", default="lsa", choices=["lsa", "gemini", "bge"])
-    sp.add_argument("--per-category", type=int, default=2, help="queries per category (0 = all 79)")
-    sp.add_argument("--k", type=int, default=8, help="chunks given to the answer model")
-    sp = sub.add_parser("ask", help="ask a staffing question (hybrid retrieval -> cited answer)")
-    sp.add_argument("question")
-    sp.add_argument("--provider", default="gemini", choices=["gemini", "claude"])
-    sp.add_argument("--model", default=None, help="default: GEMINI_ANSWER_MODEL / CLAUDE_ANSWER_MODEL")
-    sp.add_argument("--k", type=int, default=8, help="chunks given to the answer model")
-    sp.add_argument("--embedder", default="lsa", choices=["lsa", "gemini", "bge"])
-    sp.add_argument("--retrieve-only", action="store_true", help="show the retrieved context, no LLM call")
-    for name in ["index", "retrieval-check"]:
-        sp = sub.add_parser(name); sp.add_argument("--embedder", default="lsa", choices=["lsa", "gemini", "bge"])
+    sp = sub.add_parser("compare-tiers", help="Week 1: every GEMINI_OCR_CANDIDATES model on the sample")
+    sp.add_argument("--prompt", default="v1"); sp.add_argument("--set", default="sample")
+    sp = sub.add_parser("before-after", help="Week 1: prompt v1 vs v2 for one model on the sample")
+    sp.add_argument("--model", default=config.GEMINI_OCR_MODEL); sp.add_argument("--set", default="sample")
+    for name, h in (("index", "build the Chroma + BM25 indexes for one embedder"),
+                    ("retrieval-check", "Week 2: dense / sparse / hybrid Hit@5 for one embedder")):
+        sp = sub.add_parser(name, help=h)
+        sp.add_argument("--embedder", default="lsa", choices=["lsa", "gemini", "bge"])
+    # ---------------------------------------------------------------- Week 3-4
+    sp = sub.add_parser("process", help="Week 3: annual update - extract, match, detect changes, propose to HR")
+    sp.add_argument("--provider", default="gemini", choices=["gemini", "textlayer"])
+    sp.add_argument("--model", default=None, help="default: GEMINI_OCR_MODEL")
+    sp.add_argument("--prompt", default="v1")
+    sp.add_argument("--set", default="sample", choices=["sample", "all", "scan", "sample-scan"])
+    sp.add_argument("--db", default=str(config.SQLITE_DB), help="system of record (default: data/processed/irm.db)")
+    sp = sub.add_parser("review", help="Week 3: HR review queue - list / approve / reject / audit changes")
+    sp.add_argument("--db", default=str(config.SQLITE_DB))
+    sp.add_argument("--code", type=int, default=None, help="limit to one employee")
+    sp.add_argument("--approve", default=None, help="comma-separated change ids, or 'all'")
+    sp.add_argument("--reject", default=None, help="comma-separated change ids, or 'all'")
+    sp.add_argument("--include-flagged", action="store_true", help="with 'all': also approve flagged rows")
+    sp.add_argument("--reviewer", default="hr-admin", help="name stored in the audit trail")
+    sp.add_argument("--audit", action="store_true", help="show decided changes (audit trail)")
+    sp.add_argument("--limit", type=int, default=50)
+    sp = sub.add_parser("change-eval", help="Week 3: change-detection P / R vs the manifest (temp DB)")
+    sp.add_argument("--provider", default="textlayer", choices=["gemini", "textlayer"])
+    sp.add_argument("--model", default=None); sp.add_argument("--prompt", default="v1")
+    sp.add_argument("--set", default="all", choices=["all", "sample", "sample-scan"])
+    sp = sub.add_parser("retrieval-bench", help="Week 3: embedders x dense/sparse/hybrid/+rerank/routed")
+    sp.add_argument("--embedders", default="lsa,bge", help="comma-separated: lsa,bge,gemini")
+    sp.add_argument("--reranker", default="ms-marco", choices=["ms-marco", "bge"])
+    sp = sub.add_parser("tune", help="Week 4: chunk size and top-k tuning (offline)")
+    sp.add_argument("--what", default="all", choices=["chunking", "topk", "all"])
+    for name, h in (("ask", "ask a staffing question (V2: guardrail -> SQL / hybrid + rerank -> cited answer)"),
+                    ("answer-eval", "answer a question set (V1 or V2) and score it with an LLM judge")):
+        sp = sub.add_parser(name, help=h)
+        if name == "ask":
+            sp.add_argument("question")
+            sp.add_argument("--model", default=None, help="default: GEMINI_ANSWER_MODEL")
+            sp.add_argument("--retrieve-only", action="store_true", help="show the context, no LLM call")
+        else:
+            sp.add_argument("--answer-model", default=None, help="default: GEMINI_ANSWER_MODEL")
+            sp.add_argument("--judge-provider", default="gemma", choices=["gemma", "claude", "gemini"],
+                            help="gemma (default while Claude has no credit) | claude | gemini")
+            sp.add_argument("--judge-model", default=None)
+            sp.add_argument("--set", default="eval", choices=["eval", "adversarial_queries", "adversarial_holdout"])
+            sp.add_argument("--per-category", type=int, default=2, help="queries per category (0 = all 79)")
+            sp.add_argument("--label", default="", help="output name under docs/evaluation/")
+            sp.add_argument("--no-rerank", action="store_true"); sp.add_argument("--no-sql", action="store_true")
+            sp.add_argument("--no-guard", action="store_true", help="V2 without the input guard (tests the LLM layer)")
+            sp.add_argument("--prompt-version", default=None, choices=["answer-v2", "answer-v2.1"],
+                            help="V2 answer prompt (default answer-v2.1)")
+            sp.add_argument("--no-attribute-route", action="store_true",
+                            help="V2 without the Week 4 attribute-list SQL route (= first Week 3 V2 run)")
+            sp.add_argument("--subset", default=None, help="comma-separated qids/aids to run (others skipped)")
+        sp.add_argument("--version", default="v2", choices=["v1", "v2"], help="v1 baseline | v2 assistant")
+        sp.add_argument("--k", type=int, default=None, help="chunks given to the model (v1: 8, v2: 6)")
+        sp.add_argument("--embedder", default="bge", choices=["lsa", "gemini", "bge"])
+    sp = sub.add_parser("ragas", help="Week 3-4: Ragas faithfulness / relevancy for a saved answer-eval table")
+    sp.add_argument("name", help="answer-eval output name, e.g. answer_eval_v2_eval")
+    sp.add_argument("--llm", default=None, help="evaluator model (default RAGAS_LLM_MODEL)")
     a = p.parse_args()
     if not hasattr(a, "n"):
         a.n = 20

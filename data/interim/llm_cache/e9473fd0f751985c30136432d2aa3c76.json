@@ -1,0 +1,7 @@
+{
+ "text": "```json\n{\n    \"question\": \"What is Luu Khanh Minh's current role and which project is he working on?\",\n    \"noncommittal\": 0\n}\n```",
+ "latency_s": 73.758,
+ "input_tokens": 423,
+ "output_tokens": 449,
+ "thinking_tokens": 407
+}

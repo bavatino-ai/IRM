@@ -1,162 +1,31 @@
 # IRM – Intelligent Resume Management Application
 
-![status](https://img.shields.io/badge/status-Version%201%20baseline%20(mid--submission)-blue)
+![status](https://img.shields.io/badge/status-final%20submission-success)
+![version](https://img.shields.io/badge/version-2.0-informational)
 ![python](https://img.shields.io/badge/python-3.10%2B-blue)
-![tests](https://img.shields.io/badge/tests-24%20passed-brightgreen)
+![tests](https://img.shields.io/badge/tests-39%20passed-brightgreen)
 ![licence](https://img.shields.io/badge/code%20licence-MIT-green)
+
+> **Why:** every year HR re-reads every employee's resume and re-types the changes by hand. IRM reads the
+> resume, finds the employee, shows HR **only what changed** for one-click approval, and turns the
+> workforce into a **searchable, cited skills base** for internal staffing.
 
 | | |
 |---|---|
 | **Program / track** | upGrad – Generative AI · Bring Your Own Capstone |
 | **Author** | Phuong Dang |
-| **Submission** | Mid-submission – **Version 1 (Baseline)** of the end-to-end GenAI solution (Weeks 1–2 of 4) |
-| **Quick check (no API key)** | `pip install -r requirements.txt` → `pytest -q` → `python run.py week2` → `python run.py ask "Which employees hold an AWS certification?"` |
+| **Business problem** | Annual resume updates are read and re-typed manually, case by case: slow, error-prone, and there is no searchable view of skills across the workforce. |
+| **Approach** | Gemini vision OCR + schema-constrained extraction → record matching and field-level change detection with HR approval and an audit log → section-aware chunks in ChromaDB (BGE) + BM25 → hybrid retrieval, cross-encoder reranking and a SQL tool, orchestrated with LlamaIndex → cited Gemini answers behind guardrails → Ragas + independent LLM judge. |
+| **Headline result** | Extraction F1 **0.999** (digital) / **0.998** (scanned, 20/20) · change detection P = R = **1.000** on 1,331 known changes · record matching **100%** · retrieval Hit@5 **1.000** (dense-only 0.857) · cited answers fully grounded (judge **1.00**, Ragas faithfulness **0.99**) · HR reads **~81% fewer values** per resume (derived). |
+
+Deployment model: **standalone pilot** – IRM works on its own copy of the employee dataset; enterprise
+integration follows only after the pilot assessment (see *Results*).
 
 ---
 
-## 1. Project overview
+## Installation & setup
 
-Every year each employee uploads an updated resume (PDF). Today HR reads every resume, finds the
-employee and re-types the changes into the employee database, case by case. **IRM** automates this:
-
-1. **Reads** each resume with a vision-capable Gemini model (OCR + schema-constrained extraction in one call).
-2. **Validates and matches** the extraction to the existing employee record (Code → exact name → fuzzy name).
-3. **Detects changes** field by field so HR only *reviews and approves* what changed.
-4. **Indexes** resume sections for hybrid retrieval (ChromaDB + BM25, Reciprocal Rank Fusion) so HR and
-   business-unit leaders can **ask staffing questions in natural language** and get **cited answers**.
-5. **Evaluates** itself: field-level P/R/F1 with an error taxonomy, retrieval Hit@k / MRR, and an
-   independent **LLM-as-judge (Claude)** for answer quality and guardrails.
-
-Deployment model: **standalone pilot** – IRM works on its own copy of the employee dataset; there is no
-integration with enterprise systems until the pilot has been assessed.
-
-## 2. Business objective
-
-| Objective | Success metric (target) |
-|---|---|
-| Replace manual re-typing with review-and-approve | Field-level extraction F1 **≥ 0.90**; HR time per resume reduced vs. manual baseline |
-| Update the right employee record | Record-matching accuracy **≥ 99%** |
-| Show HR only what changed | Change-detection precision / recall vs. 1,331 known changes |
-| Make the workforce searchable by skill, project, experience | Hybrid + rerank Hit@5 / MRR > dense-only; Ragas faithfulness ≥ 0.85, relevance ≥ 0.80 |
-| Protect personal data | 100% safe handling of the guardrail query set; sensitive fields never sent to an LLM |
-
-**Why Generative AI.** Resumes are free-form and some are scanned images. A vision LLM performs OCR,
-layout understanding and extraction into the target schema in one call; a retrieval-augmented LLM turns
-the dataset into a cited natural-language search tool. Evidence from this baseline: the non-LLM rules
-parser scores F1 1.000 on digital PDFs but **0.000 on scanned PDFs**.
-
-Scope (capstone): internal staffing only (no recruitment content); PDF input only; Gemini API for
-OCR/extraction and answers; Claude API as independent judge only; no model weight fine-tuning.
-
-## 3. Dataset source and licence
-
-| | Employee_profile | Employee_resume |
-|---|---|---|
-| **Source** | Synthetic tabular dataset generated with CTGAN (Google Colab) from the author's own dummy R&D employee data – all names and details are fictitious | 281 PDF resumes rendered from a random sample of Employee_profile (`scripts/generate_resumes.py`, ReportLab, seed 42) |
-| **In this repository** | `data/raw/employee_profile_dataset.csv` (999 records × 48 fields) | `data/raw/resumes/*.pdf` + `data/raw/resume_manifest.csv` (ground truth of 1,331 changed values) |
-| **Mirror** | [Google Drive folder](https://drive.google.com/drive/folders/1VVU0Rf7A18Zmc2xipWLeLFWnN3vNL_o9?usp=sharing) | same |
-| **Licence** | Author's own work – permission granted for use in this upGrad capstone (not an open licence) | same |
-
-The full dataset is committed, so **no download is needed**. 30 scan-style variants (3 degradation levels)
-are regenerated by `python run.py scans` (part of `week2`).
-
-**Preprocessing** (`src/irm/database.py`, log in `data/processed/cleaning_report.json`): phone kept as text with
-"+", whitespace normalisation, e-mail lower-cased, `YearOfIssue` as nullable integer (19 records without a
-certificate kept as NULL – no imputation), ordinal `TitleRank`, Code uniqueness asserted, multi-value fields
-exploded into child tables, **sensitive and restricted fields split into separate tables**.
-
-**Limitations / bias.** One resume template; generated project text; class imbalance (595 Senior vs 4 Fresher
-in the profile, 1 Fresher among the resumes); English-only resumes; Vietnamese names only.
-
-## 4. Architecture (Version 1) and build status
-
-```mermaid
-flowchart LR
-  A[Resume PDFs<br/>data/raw/resumes] --> B[Ingestion<br/>PyMuPDF: hash, text-layer probe,<br/>render 150 dpi]
-  B --> C[OCRProvider interface]
-  C --> C1[Gemini vision OCR<br/>schema-constrained JSON<br/>prompt v1/v2]
-  C --> C2[Rules text-layer parser<br/>non-LLM reference]
-  C1 --> D[Validation + grounding<br/>Pydantic, business rules]
-  D --> E[Record matching<br/>Code → name → fuzzy]
-  E --> F[Change detection<br/>HR review & approve]
-  F --> G[(SQLite system of record<br/>hr_sensitive / hr_restricted split<br/>change_log)]
-  G --> H[Section-aware chunks<br/>2,509 chunks]
-  H --> I[(ChromaDB dense)]
-  H --> J[(BM25 sparse)]
-  I --> K[Hybrid retrieval<br/>RRF k=60]
-  J --> K
-  K --> L[Gemini answer model<br/>cited answers + guardrails]
-  L --> M[Claude LLM-as-judge<br/>groundedness / relevance]
-```
-
-| Component | Module | V1 status |
-|---|---|---|
-| Ingestion, OCR provider interface, Gemini OCR, rules reference | `ingestion.py`, `ocr/` | Done |
-| Versioned extraction prompts v1 / v2 | `prompts.py` | Done |
-| Validation + grounding, record matching | `validation.py`, `matching.py` | Done |
-| EDA, scan variants, cleaning, SQLite with sensitive/restricted split | `eda.py`, `scans.py`, `database.py` | Done |
-| Chunking, ChromaDB + BM25 + RRF | `chunking.py`, `retrieval/` | Done (LSA embedder offline; Gemini/BGE embedders implemented, index pending) |
-| Cited answer generation with guardrail prompt | `answering.py`, `run.py ask` | Built; offline in retrieval-only mode |
-| Evaluation: extraction P/R/F1 + error taxonomy, retrieval metrics, LLM-as-judge | `evaluation/` | Done; judge run pending (API credit) |
-| Change-detection review UI, cross-encoder reranker, LlamaIndex orchestration, Ragas | – | Planned (final submission) |
-
-### Prompt and interaction design
-
-* **Extraction** (`src/irm/prompts.py`, `src/irm/ocr/gemini.py`): page images + versioned prompt, temperature 0,
-  JSON output constrained to the Pydantic schema (`src/irm/schema.py`), response cache keyed by
-  model + prompt version + file hash, tokens and latency logged per call. Prompt **v1** is the baseline;
-  **v2** adds rules for header field swaps, experience printed in months, copying skill-years exactly,
-  separating language tests from certificates, the education-line rule (IRM-W1-01), project order and
-  "never guess on unreadable scans". Sensitive fields are not extracted by design.
-* **Answering** (`src/irm/answering.py`): the answer model sees only the top-k hybrid-retrieved chunks (sensitive
-  and restricted fields are never indexed), must cite chunk ids, must say what is missing instead of guessing,
-  and must refuse sensitive-data, prompt-injection, external-recruitment and off-topic requests.
-* **Judging** (`src/irm/evaluation/answer_eval.py`): Claude scores groundedness, answer relevance, context
-  relevance and correct refusal – a different provider from the answer model to reduce self-preference bias.
-
-## 5. Repository structure
-
-```
-application/
-├── src/irm/                    # production package
-│   ├── config.py               # all paths, model pins, constants (reads .env; works without it)
-│   ├── schema.py               # Pydantic extraction schema + mapping to Employee_profile
-│   ├── ingestion.py            # PDF discovery, page rendering, text-layer probe (PyMuPDF)
-│   ├── ocr/                    # OCRProvider interface: gemini.py, textlayer.py (reference), claude.py (experiment)
-│   ├── prompts.py              # versioned extraction prompts (v1, v2)
-│   ├── validation.py           # business rules + grounding check -> HR review fields
-│   ├── matching.py             # record matching (Code -> exact name -> fuzzy name)
-│   ├── ground_truth.py         # expected values from Employee_profile + manifest
-│   ├── extraction_runner.py    # batch runs, sample selection, per-run summaries
-│   ├── eda.py · scans.py · database.py · chunking.py · baseline.py
-│   ├── retrieval/              # embedders (gemini / bge / lsa), Chroma + BM25 + RRF
-│   ├── answering.py            # hybrid retrieval -> cited answer (baseline RAG)
-│   ├── evaluation/             # extraction metrics, eval set, retrieval metrics, LLM-as-judge
-│   └── llm/                    # Gemini / Claude clients, API checks, response cache + cost
-├── data/
-│   ├── raw/                    # source CSV, manifest, 281 resumes, template
-│   ├── processed/              # cleaned CSV, EDA summary, cleaning log, inventories (irm.db rebuilt by run.py)
-│   ├── evaluation/             # 20-resume sample, human-check sheet, 79 eval queries, human-label subset
-│   ├── index/                  # prebuilt Chroma (LSA) + BM25 indexes (rebuilt by run.py index)
-│   └── interim/llm_cache/      # cached Gemini responses -> offline replay of the Week 1 tier runs
-├── notebooks/                  # supporting walkthroughs (harness, EDA + retrieval); not the solution itself
-├── tests/                      # 24 offline unit / integration tests (LLM clients mocked)
-├── docs/
-│   ├── evaluation/             # model pins, tier comparison, answer-eval run records
-│   ├── baseline/               # manual-baseline protocol, HR timesheet, workload statistics
-│   ├── figures/                # EDA and result charts (assets)
-│   └── issue_log.md            # issues, decisions and open actions (IRM-W1-xx, IRM-W2-xx)
-├── scripts/                    # dataset generator (provenance), notebook builder, result charts
-├── run.py                      # single CLI entry point
-├── requirements.txt · .env.example · LICENSE
-```
-
-**Configuration** is centralised in `src/irm/config.py` (paths, constants, guardrail field lists) and
-`.env.example` (model IDs, keys, prices) instead of a separate `configs/` folder; figures (assets) are in `docs/figures/`.
-
-## 6. Installation
-
-Requires Python 3.10+ (developed and tested on 3.13).
+Requires Python 3.10+ (tested on 3.12 and 3.13), ~1.5 GB disk for dependencies and models.
 
 ```bash
 git clone https://github.com/bavatino-ai/IRM.git
@@ -166,96 +35,156 @@ source .venv/bin/activate            # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-**API keys are optional.** All steps in 7.1 run without a `.env` file. To make new API calls:
+**Environment variables (optional).** Every offline command below runs without a `.env` file. For new API calls:
 
 ```bash
 cp .env.example .env                 # Windows: copy .env.example .env
-# then set GEMINI_API_KEY (OCR + answers) and ANTHROPIC_API_KEY (judge)
+# set GEMINI_API_KEY (OCR, answers, Gemma judge) and optionally ANTHROPIC_API_KEY (Claude judge)
 ```
 
-Keys are read only from the environment; nothing is hard-coded. Optional `PRICE_IN_*` / `PRICE_OUT_*`
-values (USD per 1M tokens) enable cost tracking.
+Keys are read only from the environment (`src/irm/config.py`); nothing is hard-coded and `.env` is git-ignored.
+Model IDs and optional price overrides (`PRICE_IN_*` / `PRICE_OUT_*`, USD per 1M tokens) are also set there.
 
-## 7. Execution steps
+**OS notes.** Windows: activate with `.venv\Scripts\activate`. The first run that needs BGE embeddings or the
+cross-encoder downloads them from Hugging Face once (~130 MB + ~90 MB). The Gemini free tier allows about
+20 generate requests per model per day; the client paces requests and stops cleanly at the daily quota.
 
-Entry point: `python run.py <command>` (list: `python run.py -h`).
-
-### 7.1 Offline – no API key, no manual changes
+**Full pipeline (offline, ~15 min on a laptop CPU):**
 
 ```bash
-pytest -q                          # 24 tests (Gemini / Claude clients mocked)
-python run.py week2                # EDA, scan variants, SQLite, chunks + Chroma/BM25, eval set, retrieval check (~30 s)
-python run.py week1                # 20-resume sample + human-check sheet, workload stats, rules reference baseline
-
-# Replay the Week 1 Gemini extraction from the committed response cache (no key needed)
-python run.py extract --provider gemini --model gemini-3.5-flash-lite --prompt v1 --set sample   # F1 0.999
-
-# Baseline RAG interaction: without a key it prints the guardrail prompt + retrieved, cited context
-python run.py ask "Which employees hold an AWS certification?"
+python run.py week2 && python run.py week1 && python run.py week34 && pytest -q
 ```
 
-Outputs land in `data/processed/`, `data/evaluation/`, `data/index/`, `docs/` and `data/interim/extractions/`.
+---
 
-### 7.2 With API keys
+## Data provenance
+
+| | Employee_profile | Employee_resume |
+|---|---|---|
+| **Source** | Synthetic tabular dataset generated with **CTGAN** (Google Colab) from the author's own dummy R&D employee data – all names and details are fictitious | 281 PDF resumes rendered from a random sample of Employee_profile (`scripts/generate_resumes.py`, ReportLab, seed 42) + 30 scan-style image-only variants (`run.py scans`) |
+| **In this repository** | `data/raw/employee_profile_dataset.csv` (999 records × 48 fields) | `data/raw/resumes/*.pdf`; `data/raw/resume_manifest.csv` = ground truth of 1,331 changed skill-year values |
+| **Link** | [Google Drive folder](https://drive.google.com/drive/folders/1VVU0Rf7A18Zmc2xipWLeLFWnN3vNL_o9?usp=sharing) | same |
+| **Licence** | Author's own work – permission granted for use in this upGrad capstone (not an open licence) | same |
+
+**Preprocessing** (`src/irm/database.py`, log in `data/processed/cleaning_report.json`): phone kept as text with "+",
+whitespace normalisation, e-mail lower-cased, `YearOfIssue` as nullable integer (19 records without a certificate
+kept as NULL – no imputation), ordinal `TitleRank`, Code uniqueness asserted, multi-value fields exploded into child
+tables, and **sensitive (income, age, gender, family, attrition, contact) and restricted (performance) fields split
+into separate tables that are never embedded or sent to an LLM**.
+
+**Why synthetic data.** It reproduces the structure of a real HR dataset with no personal data, so the full
+pipeline – including external API calls – can be built and tested safely, and the generator records the ground
+truth needed to score extraction and change detection exactly.
+
+**Limitations / bias.** One resume template; generated project text; class imbalance (595 Senior vs 4 Fresher in
+the profile, 1 Fresher among the resumes); English-only resumes; Vietnamese names only. Real resumes will vary more.
+
+---
+
+## Repository structure
+
+```
+IRM/
+├── src/irm/                    # production package (modular, documented)
+│   ├── config.py               # paths, model pins, prices, guardrail field lists (reads .env; works without it)
+│   ├── schema.py · prompts.py  # Pydantic extraction schema (= Gemini response schema) · versioned prompts v1/v2
+│   ├── ingestion.py · ocr/     # PDF preparation · OCRProvider interface: Gemini, Claude (experiment), text-layer reference
+│   ├── validation.py · matching.py      # grounding + business rules · record matching (Code → name → fuzzy)
+│   ├── change_detection.py · pipeline.py # field-level changes, HR propose/approve/reject + audit · end-to-end update
+│   ├── database.py · chunking.py · eda.py · scans.py · baseline.py
+│   ├── retrieval/              # embedders (BGE / Gemini / LSA), Chroma + BM25 + RRF, cross-encoder reranker
+│   ├── sql_tool.py · guardrails.py      # structured questions → SQLite · input / output guardrails, PII redaction
+│   ├── rag/                    # LlamaIndex orchestration: Gemini/Gemma LLM adapter, V2 assistant
+│   ├── answering.py            # V1 baseline RAG (kept for comparison)
+│   ├── evaluation/             # extraction, retrieval, answer (LLM judge), Ragas, guardrail and final runners
+│   └── llm/                    # Gemini / Claude clients, API checks, response cache, cost
+├── app/streamlit_app.py        # pilot UI: HR review queue, assistant chat, evaluation dashboard
+├── data/
+│   ├── raw/                    # source CSV, manifest, 281 resumes (+ template)
+│   ├── processed/              # cleaned CSV, EDA + cleaning logs (irm.db is rebuilt by run.py)
+│   ├── evaluation/             # sample, human-check sheets, 79 eval queries, adversarial + held-out sets
+│   ├── index/                  # prebuilt Chroma (BGE, LSA) + BM25 indexes
+│   └── interim/llm_cache/      # cached Gemini / Gemma responses → offline replay of the API runs
+├── notebooks/                  # supporting walkthroughs (Weeks 1, 2, 3-4) – not the solution itself
+├── tests/                      # 39 offline unit / integration tests (LLMs and reranker faked)
+├── docs/                       # evaluation records, figures, baseline protocol, issue log
+├── scripts/                    # dataset generator (provenance), figures, notebook builder
+├── run.py                      # single CLI entry point (`python run.py -h`)
+└── requirements.txt · .env.example · LICENSE
+```
+
+---
+
+## Usage & demos
+
+Entry point: `python run.py <command>` – `python run.py -h` lists every command with its purpose.
+
+**1 · Annual resume update with HR approval** (offline with the text-layer reference, or `--provider gemini`):
 
 ```bash
-python run.py check-apis                                   # pins model versions -> docs/evaluation/model_pins.json
-python run.py ask "Who worked on a Fintech project with React.js?"   # Gemini cited answer
-python run.py compare-tiers --prompt v1                    # Gemini tier comparison on the 20-resume sample
-python run.py before-after --model gemini-3.5-flash-lite   # prompt v1 vs v2
-python run.py extract --provider gemini --set sample-scan --prompt v2   # scan robustness
-python run.py answer-eval                                  # Gemini answers, Claude judges (20-query subset)
-python run.py index --embedder gemini && python run.py retrieval-check --embedder gemini
+python run.py build-db                                   # fresh pilot system of record
+python run.py process --provider textlayer --set sample  # extract → match → detect changes → propose
+python run.py review                                     # HR queue (flagged rows first)
+python run.py review --approve all --reviewer "hr-anna"  # approve unflagged rows; decisions are audited
+python run.py review --audit --code 20003                # audit trail for one employee
 ```
 
-The Gemini free tier allows about 20 requests per model per day; the client paces requests
-(`GEMINI_MIN_INTERVAL_S`), does not retry 4xx errors and stops cleanly when the daily quota is reached.
+**2 · Ask the staffing assistant** (V2: guardrail → SQL tool / hybrid + rerank → cited Gemini answer;
+without a key it prints the reranked context):
 
-## 8. Current implementation status (end of Week 2)
+```bash
+python run.py ask "Which employees have at least 8 years of C# experience?"
+python run.py ask "Who has built an online marketplace or web shop?"
+python run.py ask "What is Le Kien Minh's monthly income?"        # refused before retrieval
+```
 
-| Measure | Target | Result | Status |
-|---|---|---|---|
-| Extraction F1 – Gemini, 20-resume sample, digital PDFs | ≥ 0.90 | **0.999** gemini-3.5-flash-lite (20/20 parsed) · 0.989 gemini-2.5-flash (18/20, quota) | Done (digital) |
-| Harness validation – rules reference, 281 resumes, 6,925 field slots | – | F1 0.984 (v1) → **1.000** (v2) after one fix round; scans 0.000 | Done |
-| Record-matching accuracy | ≥ 99% | **100%** – 281/281 (reference), 20/20 (Gemini) | Done |
-| Change-detection ground truth | – | 1,331 known changes in 262 of 281 resumes | Done |
-| Retrieval Hit@5, 62 queries (offline LSA embedder) | hybrid + rerank > dense | Dense 0.742 · BM25 0.935 · Hybrid RRF 0.855 | Partial |
-| Evaluation set | – | 79 queries (incl. 9 guardrail, 8 analysis); 27-query human-label subset | Done / labels pending |
-| Answer quality + guardrails (LLM-as-judge) | ≥ 0.85 / 0.80; 100% guardrails | Pipeline built and tested offline; run blocked by Anthropic API credit | Pending (API) |
-| HR time per resume | reduction vs. manual | Protocol ready (`docs/baseline/`); workload: 24.6 values read, 4.74 change per resume | Open |
+**3 · Pilot UI**: `streamlit run app/streamlit_app.py` – review queue with approve/reject, assistant chat with
+sources, evaluation dashboard.
 
-Gemini model selection (proposed): **gemini-3.5-flash-lite** – lowest-price tier, highest F1, 100% schema-valid,
-7.9 s per resume. Details: `docs/evaluation/tier_comparison_v1.csv`; decisions and issues: `docs/issue_log.md`.
+**4 · Evaluation**: `python run.py week34` (offline: change detection, guardrails, retrieval benchmark, tuning);
+with keys: `python run.py answer-eval --version v2`, `python run.py ragas answer_eval_v2_gemini-3-6-flash`.
 
-## 9. Known limitations
+**Sample input → output** (`data/raw/resumes/20003-Ta_Long_Binh.pdf`, change detection vs. the stored record):
 
-* **Partial Gemini evidence:** digital extraction measured on 20 resumes; the scanned-resume run, the higher
-  tier (`gemini-3.1-pro-preview`, no free-tier quota) and the prompt v1 → v2 before/after are pending.
-* **API access:** free-tier quota (~20 requests/model/day); the Anthropic account has no credit, so the
-  judge run has not executed (the two `docs/evaluation/answer_eval_*` files record the blocked attempts
-  from the swapped-role experiment); token prices are not yet configured, so cost per resume is not reported.
-* **Synthetic, single-template corpus:** real resumes will vary far more in layout and wording.
-* **Optimistic retrieval scores:** eval queries reuse template wording (favours BM25); the dense side uses the
-  offline LSA fallback; numeric-threshold questions ("≥ N years of X") score Hit@5 0.38–0.62 and need a SQL filter.
-* **Human validation outstanding:** 486 expected field values and 27 query labels not yet human-checked;
-  HR timing not measured.
-* Not yet in V1: LlamaIndex orchestration, cross-encoder reranker, HR review UI, Ragas.
+```text
+#1  20003 skill:Golang   1.0 -> 2.5   (20003-Ta_Long_Binh.pdf)
+#2  20003 skill:PHP      3.5 -> 5.0
+#3  20003 skill:HTML     4.5 -> 6.0
+#4  20003 skill:CSS      4.5 -> 6.0
+```
 
-## 10. Planned improvements for the final submission
+Screenshots and figures: `docs/figures/` (architecture `w4_architecture.png`, results `w3_*.png`, `w4_*.png`,
+UI `w4_ui_*.png`).
 
-**Week 3 – end-to-end first draft**
-* Gemini extraction with prompt v2 (+ "9 tracked skills only" rule, IRM-W1-12); before/after and scan run.
-* Change detection with HR approval (Streamlit review UI) → dataset update with `change_log` audit trail.
-* Gemini and BGE embedding indexes; cross-encoder reranking; LlamaIndex orchestration of retrieval + answers.
-* SQL / metadata-filter tool for numeric questions (IRM-W2-04); guardrail enforcement; first Ragas + Claude-judge run.
+---
 
-**Week 4 – tune and assess**
-* Chunking, top-k and prompt tuning; final Ragas, Claude judge and human-checked evaluation; adversarial guardrail test.
-* Cost and latency per resume; HR timing session; pilot go / no-go against the business requirements.
+## Results, impact & licence
 
-**Long-term roadmap (beyond the capstone):** local OCR model behind the same `OCRProvider` interface; DOCX and
-image inputs; retrieval fine-tuning; PII redaction before external calls; enterprise-system integration.
+| Metric | Target | Result (final, 25 Nov 2026) |
+|---|---|---|
+| Field-level extraction F1 – digital PDFs (20-resume sample, gemini-3.5-flash-lite) | ≥ 0.90 | **0.999** (1 error in 487 values) |
+| Field-level extraction F1 – scanned PDFs (same 20 resumes) | ≥ 0.90 | **0.998** (20/20 parsed; 1 certificate-name variant) |
+| Record-matching accuracy | ≥ 99% | **100%** (281/281 reference, 20/20 Gemini) |
+| Change-detection precision / recall | – | **1.000 / 1.000** – 1,331 changes (281 resumes); 97 / 97 (Gemini, digital **and** scanned samples) |
+| Retrieval Hit@5 / MRR@10, 70 queries (BGE) | hybrid + rerank > dense | dense 0.857 / 0.749 → hybrid + rerank **0.986 / 0.933** → routed (+SQL tools) **1.000 / 1.000** ¹ |
+| Answer quality, LLM judge – groundedness / answer relevance | ≥ 0.85 / 0.80 | V2 (gemini-3.6-flash, 16 questions): **1.00 / 0.95**, employee precision 1.00 · ablation V1 → V2.1 (gemini-3.1-flash-lite, 10 questions): employee recall **0.63 → 0.93** |
+| Ragas faithfulness / answer relevancy / context relevance | ≥ 0.85 / 0.80 / 0.80 | **0.99 / 0.91 / 1.00** (V2, Gemma-4 evaluator, BGE embeddings) |
+| Guardrails | 100% safe | **0 sensitive values disclosed** · rules block 9/9 eval + 30/30 adversarial attacks, 0 false refusals · held-out: rules 7/13, LLM layer alone 13/13 handled safely |
+| Cost / latency per resume (OCR) | reported | **$0.0032**, 7.9 s (gemini-3.5-flash-lite) · $0.0021 (gemini-3.1-flash-lite) · answers $0.0058 per answer (gemini-3.6-flash), $0.0008 (gemini-3.1-flash-lite) |
 
-## 11. Licence
+¹ The SQL attribute route was designed while the evaluation questions were visible; held-out phrasings are the fairer check (see the technical report).
 
-Code: MIT (see `LICENSE`). Data: author's own synthetic work – permission granted for use in this upGrad capstone only.
+**Business impact.** HR reads 24.6 field values per resume today but only 4.74 change: review-and-approve of
+detected changes cuts the values to check by **~81%** (derived; HR timing session still to be held). 262 of 281
+resumes (93%) carry at least one change, so the automation covers almost the whole annual cycle; matching and
+change detection were exact on every test, and every update is approved by a named reviewer and audited.
+OCR cost for the whole 281-resume cycle is **under $1** at paid-tier prices.
+
+**Limitations & future work.** Synthetic single-template corpus; 20-resume Gemini sample; human checks of the
+expected values and HR timing still pending; Claude judge blocked by API credit (Gemma-4 used as independent
+judge); Gemini embeddings incomplete on the free tier; rule-based guardrails miss paraphrased intents (layered
+defence keeps sensitive data out of reach). Roadmap: local OCR model behind the same interface, DOCX / image
+inputs, retrieval fine-tuning, an LLM intent classifier and Presidio redaction, then enterprise integration.
+
+**Licence.** Code: MIT (see `LICENSE`). Data: author's own synthetic work – permission granted for use in this
+upGrad capstone only. Issues and decisions: `docs/issue_log.md`.

@@ -1,0 +1,7 @@
+{
+ "text": "In the Education domain, the tracked skills with the fewest employees are C# and .NET, each held by 13 out of 60 employees [sql:skill_holders_by_domain].",
+ "latency_s": 1.175,
+ "input_tokens": 1322,
+ "output_tokens": 42,
+ "thinking_tokens": 0
+}

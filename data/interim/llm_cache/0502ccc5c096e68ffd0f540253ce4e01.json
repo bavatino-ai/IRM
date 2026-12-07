@@ -1,0 +1,7 @@
+{
+ "text": "The following employees have experience in the Education domain:\n\n*   **20514 – Do Diem Kim**: Nuxt, FastAPI, MariaDB [20514-project-3-0]\n*   **20498 – Huynh Lan Vy**: Next.js, Django, PostgreSQL [20498-project-4-0]\n*   **20026 – Dinh Nam Duc**: Svelte, Go, TimescaleDB [20026-project-5-0]\n*   **20798 – Vo Bich Mai**: Angular, Spring Boot, Oracle [20798-project-6-0]\n*   **20322 – Ha Anh Phong**: Flutter, Firebase, MongoDB [20322-project-1-0]\n\nEach of the technologies listed above (Nuxt, FastAPI, MariaDB, Next.js, Django, PostgreSQL, Svelte, Go, TimescaleDB, Angular, Spring Boot, Oracle, Flutter, Firebase, MongoDB) is held by exactly 1 employee within the Education projects provided.",
+ "latency_s": 2.786371900001541,
+ "input_tokens": 1528,
+ "output_tokens": 239,
+ "stop_reason": ""
+}

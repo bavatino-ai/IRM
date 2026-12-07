@@ -1,0 +1,7 @@
+{
+ "text": "The following employees have Korean language proficiency at TOPIK Level 3:\n\n* 20542 – Huynh Van Dung: Korean - TOPIK Level 3 [20542-education-0-0]\n* 20050 – Lam Trang Ai: Korean - TOPIK Level 3 [20050-education-0-0]\n* 20311 – Dang Dat Tai: Korean - TOPIK Level 3 [20311-education-0-0]\n* 20940 – Luong Hung Phong: Korean - TOPIK Level 3 [20940-education-0-0]\n* 20449 – Dang Tuan Tin: Korean - TOPIK Level 3 [20449-education-0-0]\n* 20775 – Ho Dung Sen: Korean - TOPIK Level 3 [20775-education-0-0]",
+ "latency_s": 6.073,
+ "input_tokens": 1183,
+ "output_tokens": 976,
+ "thinking_tokens": 754
+}

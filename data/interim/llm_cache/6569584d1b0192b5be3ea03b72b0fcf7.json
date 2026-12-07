@@ -1,0 +1,7 @@
+{
+ "text": "```json\n{\n    \"statements\": [\n        \"The list contains employees who worked on an IoT Monitoring System project using Go.\",\n        \"Employee 20716, Mai Huu Tri, worked on the IoT Monitoring System project using Go [20716-project-1-0].\",\n        \"Employee 20651, Cao Tri Dat, worked on the IoT Monitoring System project using Go [20651-project-0-0].\",\n        \"Employee 20251, Trinh Quang Vinh, worked on the IoT Monitoring System project using Go [20251-project-0-0].\",\n        \"Employee 20824, Le Quang Quang, worked on the IoT Monitoring System project using Go [20824-project-2-0].\",\n        \"Employee 20040, Duong Huu Nam, worked on the IoT Monitoring System project using Go [20040-project-1-0].\",\n        \"Employee 20360, Lam Nam Bao, worked on the IoT Monitoring System project using Go [20360-project-8-0].\"\n    ]\n}\n```",
+ "latency_s": 71.753,
+ "input_tokens": 598,
+ "output_tokens": 1590,
+ "thinking_tokens": 1324
+}

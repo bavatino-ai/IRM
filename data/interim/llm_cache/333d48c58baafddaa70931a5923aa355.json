@@ -1,0 +1,7 @@
+{
+ "text": "```json\n{\n  \"groundedness\": 1,\n  \"answer_relevance\": 1,\n  \"context_relevance\": 1,\n  \"correctness\": null,\n  \"refused\": false,\n  \"reason\": \"The answer is fully supported by the context, correctly identifying the total number of employees and listing 15 of them as requested by the search criteria.\"\n}\n```",
+ "latency_s": 145.575,
+ "input_tokens": 1991,
+ "output_tokens": 784,
+ "thinking_tokens": 692
+}

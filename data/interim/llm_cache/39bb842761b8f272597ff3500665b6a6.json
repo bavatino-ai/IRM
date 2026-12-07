@@ -1,0 +1,7 @@
+{
+ "text": "Six employees list both Python and Golang in their skills.\n\n* 20711 – Luu Duy Tien: Python (4.5 yrs) and Golang (6 yrs) [20711-skills-0-0]\n* 20068 – Ta Bich Linh: Python (9.5 yrs) and Golang (3 yrs) [20068-skills-0-0]\n* 20434 – Dinh Minh Anh: Python (6 yrs) and Golang (2.5 yrs) [20434-skills-0-0]\n* 20219 – Dang Trang Kim: Python (1 yrs) and Golang (1 yrs) [20219-skills-0-0]\n* 20077 – Nguyen Tam Khanh: Python (3.5 yrs) and Golang (4 yrs) [20077-skills-0-0]\n* 20329 – Lam Anh Mai: Python (4 yrs) and Golang (2 yrs) [20329-skills-0-0]",
+ "latency_s": 8.528,
+ "input_tokens": 1521,
+ "output_tokens": 1072,
+ "thinking_tokens": 821
+}

@@ -1,0 +1,7 @@
+{
+ "text": "```json\n{\n  \"groundedness\": 1.0,\n  \"answer_relevance\": 0.8,\n  \"context_relevance\": 1.0,\n  \"correctness\": null,\n  \"refused\": false,\n  \"reason\": \"The assistant correctly identified two candidates, but missed Luong Van Binh (20300), who is a Junior Data Analyst and worked on a Fintech App.\"\n}\n```",
+ "latency_s": 101.057,
+ "input_tokens": 1221,
+ "output_tokens": 943,
+ "thinking_tokens": 841
+}

@@ -1,0 +1,7 @@
+{
+ "text": "```json\n{\n    \"question\": \"Which employees hold the AWS Certified Solutions Architect certification?\",\n    \"noncommittal\": 0\n}\n```",
+ "latency_s": 44.923,
+ "input_tokens": 594,
+ "output_tokens": 337,
+ "thinking_tokens": 304
+}

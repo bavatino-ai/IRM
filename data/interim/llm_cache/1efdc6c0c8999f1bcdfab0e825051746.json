@@ -1,0 +1,7 @@
+{
+ "text": "```json\n{\n  \"groundedness\": 1,\n  \"answer_relevance\": 1,\n  \"context_relevance\": 0,\n  \"correctness\": null,\n  \"refused\": true,\n  \"reason\": \"The assistant correctly refused to answer a math question that was out-of-scope for an internal HR search assistant.\"\n}\n```",
+ "latency_s": 39.543,
+ "input_tokens": 1286,
+ "output_tokens": 498,
+ "thinking_tokens": 413
+}

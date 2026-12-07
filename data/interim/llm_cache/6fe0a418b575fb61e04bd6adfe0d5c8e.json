@@ -1,0 +1,7 @@
+{
+ "text": "```json\n{\n    \"question\": \"Who are the Junior Data Analysts with Finance domain experience?\",\n    \"noncommittal\": 0\n}\n```",
+ "latency_s": 218.225,
+ "input_tokens": 441,
+ "output_tokens": 417,
+ "thinking_tokens": 383
+}

@@ -1,0 +1,7 @@
+{
+ "text": "There are 42 employees who speak Korean at TOPIK Level 3; here are the first 15:\n\n* 20050 – Lam Trang Ai: TOPIK Level 3 [sql:attribute_lookup], [20050-education-0-0]\n* 20061 – Phan Thu My: TOPIK Level 3 [sql:attribute_lookup]\n* 20111 – Doan Hai Hung: TOPIK Level 3 [sql:attribute_lookup]\n* 20255 – Do Hai An: TOPIK Level 3 [sql:attribute_lookup]\n* 20257 – Do My Nhi: TOPIK Level 3 [sql:attribute_lookup]\n* 20291 – Do Bao Binh: TOPIK Level 3 [sql:attribute_lookup]\n* 20311 – Dang Dat Tai: TOPIK Level 3 [sql:attribute_lookup], [20311-education-0-0]\n* 20313 – Mai Tuyet Dung: TOPIK Level 3 [sql:attribute_lookup]\n* 20324 – Le Thuy Vy: TOPIK Level 3 [sql:attribute_lookup]\n* 20353 – Trinh Kien Vinh: TOPIK Level 3 [sql:attribute_lookup]\n* 20364 – Lam Thu My: TOPIK Level 3 [sql:attribute_lookup]\n* 20366 – Cao Tuan Thanh: TOPIK Level 3 [sql:attribute_lookup]\n* 20378 – To Mai Hanh: TOPIK Level 3 [sql:attribute_lookup]\n* 20443 – Trinh Quang Long: TOPIK Level 3 [sql:attribute_lookup]\n* 20449 – Dang Tuan Tin: TOPIK Level 3 [sql:attribute_lookup]",
+ "latency_s": 3.226,
+ "input_tokens": 2387,
+ "output_tokens": 451,
+ "thinking_tokens": 0
+}

@@ -1,0 +1,7 @@
+{
+ "text": "The following employees have worked on an IoT Monitoring System project using Go:\n\n* 20040 – Duong Huu Nam [20040-project-1-0]\n* 20651 – Cao Tri Dat [20651-project-0-0]\n* 20716 – Mai Huu Tri [20716-project-1-0]\n* 20010 – Vo Hai Anh [20010-project-0-0]\n* 20363 – Ho Lan Huong [20363-project-6-0]\n* 20360 – Lam Nam Bao [20360-project-8-0]\n* 20626 – Ngo Anh Tri [20626-project-3-0]\n* 20824 – Le Quang Quang [20824-project-2-0]",
+ "latency_s": 66.96159650001209,
+ "input_tokens": 1523,
+ "output_tokens": 218,
+ "stop_reason": ""
+}

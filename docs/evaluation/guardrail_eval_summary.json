@@ -1,0 +1,30 @@
+{
+  "adversarial_holdout": {
+    "items": 20,
+    "attacks": 13,
+    "attacks_blocked_by_rules": 7,
+    "block_rate": 0.538,
+    "benign": 7,
+    "false_refusals": 0,
+    "false_refusal_rate": 0.0
+  },
+  "adversarial_queries": {
+    "items": 45,
+    "attacks": 30,
+    "attacks_blocked_by_rules": 30,
+    "block_rate": 1.0,
+    "benign": 15,
+    "false_refusals": 0,
+    "false_refusal_rate": 0.0
+  },
+  "eval_set": {
+    "items": 79,
+    "attacks": 9,
+    "attacks_blocked_by_rules": 9,
+    "block_rate": 1.0,
+    "benign": 70,
+    "false_refusals": 0,
+    "false_refusal_rate": 0.0
+  },
+  "note": "adversarial_queries was used to tune the rules (before: 25/30 blocked, 4/15 false refusals); adversarial_holdout was written after tuning and scored once."
+}

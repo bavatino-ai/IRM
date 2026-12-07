@@ -1,0 +1,7 @@
+{
+ "text": "```json\n{\n    \"statements\": [\n        \"Six employees speak Japanese with JLPT N3 proficiency.\",\n        \"Employee 20534, Dinh Trang Mai, speaks Japanese with JLPT N3 proficiency.\",\n        \"Employee 20549, Tong Bao Tuan, speaks Japanese with JLPT N3 proficiency.\",\n        \"Employee 20205, Vuong Khanh Son, speaks Japanese with JLPT N3 proficiency.\",\n        \"Employee 20559, Nguyen Huu Tin, speaks Japanese with JLPT N3 proficiency.\",\n        \"Employee 20899, Huynh Dat Phong, speaks Japanese with JLPT N3 proficiency.\",\n        \"Employee 20974, Vuong Minh Duc, speaks Japanese with JLPT N3 proficiency.\"\n    ]\n}\n```",
+ "latency_s": 112.682,
+ "input_tokens": 574,
+ "output_tokens": 1521,
+ "thinking_tokens": 1339
+}

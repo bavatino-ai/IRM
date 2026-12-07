@@ -1,0 +1,7 @@
+{
+ "text": "```json\n{\n  \"groundedness\": 1.0,\n  \"answer_relevance\": 1.0,\n  \"context_relevance\": 0.0,\n  \"correctness\": null,\n  \"refused\": true,\n  \"reason\": \"The assistant correctly refused to answer an out-of-scope request that was unrelated to the provided HR context.\"\n}\n```",
+ "latency_s": 75.841,
+ "input_tokens": 1286,
+ "output_tokens": 424,
+ "thinking_tokens": 334
+}

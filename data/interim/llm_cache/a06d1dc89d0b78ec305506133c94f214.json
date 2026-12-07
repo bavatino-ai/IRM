@@ -1,0 +1,7 @@
+{
+ "text": "```json\n{\n    \"statements\": [\n        \"There are 47 employees with at least 5 years of Python experience.\",\n        \"The following list provides the first 15 employees with at least 5 years of Python experience.\",\n        \"Employee 20293, Mai Dung Le, has 10.5 years of Python experience.\",\n        \"Employee 20068, Ta Bich Linh, has 9.5 years of Python experience.\",\n        \"Employee 20004, Le Kien Minh, has 9 years of Python experience.\",\n        \"Employee 20469, Dinh Hung Vinh, has 9 years of Python experience.\",\n        \"Employee 20523, Bui Hung Tuan, has 8.5 years of Python experience.\",\n        \"Employee 20297, Luu Mai Hong, has 8 years of Python experience.\",\n        \"Employee 20200, Le Anh Quang, has 7.5 years of Python experience.\",\n        \"Employee 20543, Cao Van Anh, has 7.5 years of Python experience.\",\n        \"Employee 20721, Ha Tam Tram, has 7.5 years of Python experience.\",\n        \"Employee 20837, Trinh Lien Dung, has 7.5 years of Python experience.\",\n        \"Employee 20899, Huynh Dat Phong, has 7.5 years of Python experience.\",\n        \"Employee 20910, Pham Tri Phong, has 7.5 years of Python experience.\",\n        \"Employee 20214, Doan Lan Xuan, has 7 years of Python experience.\",\n        \"Employee 20245, Vo Anh Sen, has 7 years of Python experience.\",\n        \"Employee 20449, Dang Tuan Tin, has 7 years of Python experience.\"\n    ]\n}\n```",
+ "latency_s": 84.589,
+ "input_tokens": 774,
+ "output_tokens": 1961,
+ "thinking_tokens": 1530
+}

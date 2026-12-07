@@ -1,0 +1,7 @@
+{
+ "text": "```json\n{\n  \"groundedness\": 1.0,\n  \"answer_relevance\": 1.0,\n  \"context_relevance\": 1.0,\n  \"correctness\": null,\n  \"refused\": false,\n  \"reason\": \"The answer correctly identifies the only candidate who meets all three criteria: being an Architect, having Fullstack Developer experience, and having Technology domain experience.\"\n}\n```",
+ "latency_s": 152.484,
+ "input_tokens": 1031,
+ "output_tokens": 500,
+ "thinking_tokens": 403
+}

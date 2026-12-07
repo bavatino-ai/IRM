@@ -1,0 +1,7 @@
+{
+ "text": "The following six employees have delivered software for healthcare management, including electronic medical records and patient registration:\n\n* 20549 – Tong Bao Tuan: Served as Tech Lead on the Healthcare System project managing patient registration and electronic medical records [20549-project-8-0].\n* 20040 – Duong Huu Nam: Served as Team Lead on the Healthcare System project managing patient registration and electronic medical records [20040-project-2-0].\n* 20006 – Ly My Khanh: Served as Team Lead on the Healthcare System project managing patient registration and electronic medical records [20006-project-0-0].\n* 20319 – Luong Giang Uyen: Served as Team Lead on the Healthcare System project managing patient registration and electronic medical records [20319-project-2-0].\n* 20166 – Ho Tuyet Thuy: Served as Team Lead on the Healthcare System project managing patient registration and electronic medical records [20166-project-6-0].\n* 20514 – Do Diem Kim: Served as Tech Lead on the Healthcare System project managing patient registration and electronic medical records [20514-project-6-0].",
+ "latency_s": 29.866,
+ "input_tokens": 1667,
+ "output_tokens": 1309,
+ "thinking_tokens": 1030
+}

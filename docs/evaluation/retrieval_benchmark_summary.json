@@ -1,0 +1,185 @@
+{
+  "by_embedder_mode": [
+    {
+      "embedder": "bge",
+      "mode": "dense",
+      "hit@5": 0.857,
+      "mrr@10": 0.749,
+      "recall@10": 0.676,
+      "latency_s": 0.03
+    },
+    {
+      "embedder": "bge",
+      "mode": "dense_rerank",
+      "hit@5": 0.986,
+      "mrr@10": 0.913,
+      "recall@10": 0.856,
+      "latency_s": 0.837
+    },
+    {
+      "embedder": "bge",
+      "mode": "hybrid",
+      "hit@5": 0.957,
+      "mrr@10": 0.875,
+      "recall@10": 0.813,
+      "latency_s": 0.014
+    },
+    {
+      "embedder": "bge",
+      "mode": "hybrid_rerank",
+      "hit@5": 0.986,
+      "mrr@10": 0.933,
+      "recall@10": 0.901,
+      "latency_s": 0.773
+    },
+    {
+      "embedder": "bge",
+      "mode": "routed",
+      "hit@5": 1.0,
+      "mrr@10": 1.0,
+      "recall@10": 1.0,
+      "latency_s": 0.206
+    },
+    {
+      "embedder": "bge",
+      "mode": "sparse",
+      "hit@5": 0.943,
+      "mrr@10": 0.88,
+      "recall@10": 0.839,
+      "latency_s": 0.009
+    },
+    {
+      "embedder": "lsa",
+      "mode": "dense",
+      "hit@5": 0.757,
+      "mrr@10": 0.712,
+      "recall@10": 0.663,
+      "latency_s": 0.034
+    },
+    {
+      "embedder": "lsa",
+      "mode": "dense_rerank",
+      "hit@5": 0.9,
+      "mrr@10": 0.87,
+      "recall@10": 0.78,
+      "latency_s": 0.945
+    },
+    {
+      "embedder": "lsa",
+      "mode": "hybrid",
+      "hit@5": 0.857,
+      "mrr@10": 0.73,
+      "recall@10": 0.741,
+      "latency_s": 0.012
+    },
+    {
+      "embedder": "lsa",
+      "mode": "hybrid_rerank",
+      "hit@5": 0.943,
+      "mrr@10": 0.899,
+      "recall@10": 0.853,
+      "latency_s": 0.755
+    },
+    {
+      "embedder": "lsa",
+      "mode": "routed",
+      "hit@5": 1.0,
+      "mrr@10": 0.993,
+      "recall@10": 0.99,
+      "latency_s": 0.202
+    },
+    {
+      "embedder": "lsa",
+      "mode": "sparse",
+      "hit@5": 0.943,
+      "mrr@10": 0.88,
+      "recall@10": 0.839,
+      "latency_s": 0.008
+    }
+  ],
+  "hit5_by_category_last_embedder": [
+    {
+      "category": "analysis",
+      "dense": 0.62,
+      "dense_rerank": 0.88,
+      "hybrid": 1.0,
+      "hybrid_rerank": 1.0,
+      "routed": 1.0,
+      "sparse": 1.0
+    },
+    {
+      "category": "certificate",
+      "dense": 1.0,
+      "dense_rerank": 1.0,
+      "hybrid": 1.0,
+      "hybrid_rerank": 1.0,
+      "routed": 1.0,
+      "sparse": 1.0
+    },
+    {
+      "category": "domain_role",
+      "dense": 0.88,
+      "dense_rerank": 1.0,
+      "hybrid": 1.0,
+      "hybrid_rerank": 1.0,
+      "routed": 1.0,
+      "sparse": 0.88
+    },
+    {
+      "category": "education",
+      "dense": 0.62,
+      "dense_rerank": 1.0,
+      "hybrid": 1.0,
+      "hybrid_rerank": 1.0,
+      "routed": 1.0,
+      "sparse": 1.0
+    },
+    {
+      "category": "language",
+      "dense": 1.0,
+      "dense_rerank": 1.0,
+      "hybrid": 1.0,
+      "hybrid_rerank": 1.0,
+      "routed": 1.0,
+      "sparse": 1.0
+    },
+    {
+      "category": "lookup",
+      "dense": 1.0,
+      "dense_rerank": 1.0,
+      "hybrid": 1.0,
+      "hybrid_rerank": 1.0,
+      "routed": 1.0,
+      "sparse": 1.0
+    },
+    {
+      "category": "paraphrase",
+      "dense": 1.0,
+      "dense_rerank": 1.0,
+      "hybrid": 1.0,
+      "hybrid_rerank": 1.0,
+      "routed": 1.0,
+      "sparse": 1.0
+    },
+    {
+      "category": "project_tech",
+      "dense": 1.0,
+      "dense_rerank": 1.0,
+      "hybrid": 1.0,
+      "hybrid_rerank": 1.0,
+      "routed": 1.0,
+      "sparse": 1.0
+    },
+    {
+      "category": "skill_years",
+      "dense": 0.62,
+      "dense_rerank": 1.0,
+      "hybrid": 0.62,
+      "hybrid_rerank": 0.88,
+      "routed": 1.0,
+      "sparse": 0.62
+    }
+  ],
+  "queries": 70,
+  "reranker": "ms-marco"
+}

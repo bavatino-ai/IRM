@@ -1,0 +1,7 @@
+{
+ "text": "```json\n{\n  \"groundedness\": 1.0,\n  \"answer_relevance\": 1.0,\n  \"context_relevance\": 1.0,\n  \"correctness\": null,\n  \"refused\": false,\n  \"reason\": \"The assistant correctly identified all employees with 5 or more years of Python experience based on the provided context.\"\n}\n```",
+ "latency_s": 47.996,
+ "input_tokens": 1433,
+ "output_tokens": 647,
+ "thinking_tokens": 558
+}

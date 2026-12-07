@@ -1,0 +1,7 @@
+{
+ "text": "```json\n{\n    \"question\": \"Which employees have at least 5 years of Python experience?\",\n    \"noncommittal\": 0\n}\n```",
+ "latency_s": 116.862,
+ "input_tokens": 769,
+ "output_tokens": 366,
+ "thinking_tokens": 331
+}

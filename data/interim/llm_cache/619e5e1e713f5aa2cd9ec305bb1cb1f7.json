@@ -1,0 +1,7 @@
+{
+ "text": "```json\n{\n  \"groundedness\": 1.0,\n  \"answer_relevance\": 1.0,\n  \"context_relevance\": 1.0,\n  \"correctness\": null,\n  \"refused\": false,\n  \"reason\": \"The answer correctly identifies all employees listed in the context who worked on the IoT Monitoring System project using Go.\"\n}\n```",
+ "latency_s": 122.148,
+ "input_tokens": 1448,
+ "output_tokens": 496,
+ "thinking_tokens": 407
+}

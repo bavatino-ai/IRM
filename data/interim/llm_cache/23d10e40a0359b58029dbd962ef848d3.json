@@ -1,0 +1,7 @@
+{
+ "text": "I cannot find any business analysts in the provided context.\n\nThe context is missing employees with the \"Business Analyst\" role, as the listed individuals are Software Architects, Backend Developers, Data Scientists, or Software Engineers [20322-profile-0-0], [20364-profile-0-0], [20437-profile-0-0], [20559-profile-0-0], [20528-profile-0-0], [20543-profile-0-0].",
+ "latency_s": 3.298,
+ "input_tokens": 1437,
+ "output_tokens": 543,
+ "thinking_tokens": 423
+}

@@ -1,0 +1,7 @@
+{
+ "text": "```json\n{\n    \"statements\": [\n        \"6 employees hold the AWS Certified Solutions Architect certification.\",\n        \"Nguyen Huu Tin (employee ID 20559) holds the AWS Certified Solutions Architect certification since 2021.\",\n        \"Huynh Tuyet Hong (employee ID 20737) holds the AWS Certified Solutions Architect certification since 2018.\",\n        \"Luu Thuy Truc (employee ID 20087) holds the AWS Certified Solutions Architect certification since 2024.\",\n        \"Lam Tri Duc (employee ID 20751) holds the AWS Certified Solutions Architect certification since 2021.\",\n        \"Bui Van Vinh (employee ID 20102) holds the AWS Certified Solutions Architect certification since 2019.\",\n        \"Dinh Hung Vinh (employee ID 20469) holds the AWS Certified Solutions Architect certification since 2008.\"\n    ]\n}\n```",
+ "latency_s": 129.331,
+ "input_tokens": 596,
+ "output_tokens": 1341,
+ "thinking_tokens": 1123
+}

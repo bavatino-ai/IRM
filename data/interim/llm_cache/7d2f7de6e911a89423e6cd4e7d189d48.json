@@ -1,0 +1,7 @@
+{
+ "text": "According to the system of record, 2 employees have at least 8 years of C# experience.\n\n- 20232 – Pham Hong Bich: 8 yrs C# [sql:skill_threshold]\n- 20911 – Doan Diem Vy: 8 yrs C# [sql:skill_threshold]",
+ "latency_s": 5.836,
+ "input_tokens": 1081,
+ "output_tokens": 1271,
+ "thinking_tokens": 1199
+}
