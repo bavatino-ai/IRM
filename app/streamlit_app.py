@@ -26,7 +26,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from irm import config  # noqa: E402
 from irm.change_detection import audit, connect, decide, pending  # noqa: E402
 
-st.set_page_config(page_title="IRM – Intelligent Resume Management", page_icon="🗂️", layout="wide")
+st.set_page_config(page_title="IRM – Intelligent Resume Management", layout="wide")
 
 
 @st.cache_resource(show_spinner="Loading indexes and the reranker…")
@@ -54,10 +54,10 @@ st.sidebar.title("IRM pilot")
 st.sidebar.caption("Standalone pilot on its own copy of the employee dataset.")
 reviewer = st.sidebar.text_input("Reviewer (audit trail)", value="hr-admin")
 has_key = bool(config.GEMINI_API_KEY)
-st.sidebar.markdown(f"Gemini API key: {'✅ set' if has_key else '❌ not set (offline mode)'}")
+st.sidebar.markdown(f"Gemini API key: {'set' if has_key else 'not set (offline mode)'}")
 st.sidebar.markdown(f"OCR model: `{config.GEMINI_OCR_MODEL}`  \nAnswer model: `{config.GEMINI_ANSWER_MODEL}`")
 
-tab_update, tab_ask, tab_eval = st.tabs(["① Annual update (HR review)", "② Ask IRM", "③ Evaluation"])
+tab_update, tab_ask, tab_eval = st.tabs(["1. Annual update (HR review)", "2. Ask IRM", "3. Evaluation"])
 
 # ------------------------------------------------------------------ 1. annual update
 with tab_update:
@@ -103,7 +103,7 @@ with tab_update:
         if q.empty:
             st.success("No pending changes.")
         else:
-            q["flag"] = q.needs_review.map({1: "⚠️ check", 0: ""})
+            q["flag"] = q.needs_review.map({1: "check", 0: ""})
             view = q[["change_id", "flag", "code", "field", "old_value", "new_value", "source_file", "extractor"]]
             sel = st.data_editor(view.assign(select=False), hide_index=True, use_container_width=True,
                                  disabled=list(view.columns), key="queue")

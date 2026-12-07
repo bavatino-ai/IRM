@@ -60,7 +60,7 @@ def main():
         page.wait_for_timeout(1500)
         shot("4_approved_audit")
 
-        page.get_by_role("tab", name="② Ask IRM").click()
+        page.get_by_role("tab", name="2. Ask IRM").click()
         page.wait_for_timeout(1500)
         page.get_by_placeholder("Ask about skills").fill(a.question)
         page.keyboard.press("Enter")
@@ -72,7 +72,7 @@ def main():
         page.get_by_text("I can't help with that").first.wait_for(timeout=120_000)
         page.wait_for_timeout(1000)
         shot("6_guardrail")
-        page.get_by_role("tab", name="③ Evaluation").click()
+        page.get_by_role("tab", name="3. Evaluation").click()
         page.wait_for_timeout(2500)
         shot("7_evaluation")
         browser.close()
