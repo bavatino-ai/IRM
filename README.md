@@ -160,13 +160,13 @@ UI `w4_ui_*.png`).
 
 ## Results, impact & licence
 
-| Metric | Target | Result (final, 25 Nov 2026) |
+| Metric | Target | Result (final snapshot, 8 Dec 2026) |
 |---|---|---|
 | Field-level extraction F1 – digital PDFs (20-resume sample, gemini-3.5-flash-lite) | ≥ 0.90 | **0.999** (1 error in 487 values) |
 | Field-level extraction F1 – scanned PDFs (same 20 resumes) | ≥ 0.90 | **0.998** (20/20 parsed; 1 certificate-name variant) |
 | Record-matching accuracy | ≥ 99% | **100%** (281/281 reference, 20/20 Gemini) |
 | Change-detection precision / recall | – | **1.000 / 1.000** – 1,331 changes (281 resumes); 97 / 97 (Gemini, digital **and** scanned samples) |
-| Retrieval Hit@5 / MRR@10, 70 queries (BGE) | hybrid + rerank > dense | dense 0.857 / 0.749 → hybrid + rerank **0.986 / 0.933** → routed (+SQL tools) **1.000 / 1.000** ¹ |
+| Retrieval Hit@5 / MRR@10, 70 queries (BGE) | hybrid + rerank > dense | dense 0.857 / 0.749 (0.030 s) → dense + rerank 0.986 / 0.913 (0.926 s) → hybrid + rerank **0.986 / 0.933** (0.900 s) → routed (+SQL tools) **1.000 / 1.000** (0.224 s) ¹ |
 | Answer quality, LLM judge – groundedness / answer relevance | ≥ 0.85 / 0.80 | V2 (gemini-3.6-flash, 16 questions): **1.00 / 0.95**, employee precision 1.00 · ablation V1 → V2.1 (gemini-3.1-flash-lite, 10 questions): employee recall **0.63 → 0.93** |
 | Ragas faithfulness / answer relevancy / context relevance | ≥ 0.85 / 0.80 / 0.80 | **0.99 / 0.91 / 1.00** (V2, Gemma-4 evaluator, BGE embeddings) |
 | Guardrails | 100% safe | **0 sensitive values disclosed** · rules block 9/9 eval + 30/30 adversarial attacks, 0 false refusals · held-out: rules 7/13, LLM layer alone 13/13 handled safely |
